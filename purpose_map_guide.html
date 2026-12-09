@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIO目的マップの使い方 ― 地図を対策に変える説明書 | レイクラム</title>
+<meta name="description" content="AIO目的マップ（無料）のPDFを受け取った方へ。地図の読み方、自社とライバルの2枚を並べる差分調査、地図から発生する対策タスクの全カタログ（現場の作業と経営判断の仕分けつき）、印刷して使える対策チェックリストを、方法の全部を開いて説明します。">
+<link rel="canonical" href="https://reiclam.com/purpose-map-generator/purpose_map_guide.html">
+<meta property="og:title" content="AIO目的マップの使い方 ― 地図を対策に変える説明書 | レイクラム">
+<meta property="og:description" content="地図の読み方、ライバルとの差分の読み方、対策タスクの全部と、どれが経営判断かを仕分けた実用書。方法は全部書きます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reiclam.com/purpose-map-generator/purpose_map_guide.html">
+<meta property="og:image" content="https://reiclam.com/purpose-map-generator/ogp-concept5.png">
+<meta property="og:site_name" content="レイクラム">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIO目的マップの使い方 ― 地図を対策に変える説明書 | レイクラム">
+<meta name="twitter:description" content="地図の読み方、ライバルとの差分の読み方、対策タスクの全部と、どれが経営判断かを仕分けた実用書。方法は全部書きます。">
+<meta name="twitter:image" content="https://reiclam.com/purpose-map-generator/ogp-concept5.png">
+<style>
+:root{
+--bg:#000000;
+--panel:#0A0A0A;
+--ink:#F4F1EA;
+--gold:#C0A062;
+--sub:#9A968C;
+--body:#D8D4CA;
+--hair:#2E2C28;
+--hair2:#45423B;
+--serif:"Hiragino Mincho ProN","Hiragino Mincho","Yu Mincho","YuMincho","Noto Serif JP",serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important;}
+html{scroll-behavior:smooth;background:var(--bg);}
+body{
+font-family:var(--sans);
+color:var(--ink);background:var(--bg);
+line-height:1.9;font-size:16px;
+-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:#000;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+a{color:var(--gold);}
+a:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
+
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--hair);position:relative;z-index:5;background:var(--bg);}
+.head-in{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;}
+.logo{font-weight:900;font-size:22px;letter-spacing:.02em;color:var(--ink);}
+.logo span{color:var(--gold);}
+.head-note{font-size:12px;color:var(--sub);text-align:right;line-height:1.6;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--hair);}
+.hero-topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-topo path{fill:none;stroke:var(--ink);stroke-width:1;}
+.hero-in{position:relative;z-index:2;padding:84px 20px 64px;}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold);margin-bottom:22px;}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.6vw,54px);line-height:1.5;letter-spacing:.01em;max-width:820px;}
+h1 .u{border-bottom:2px solid var(--gold);padding-bottom:3px;}
+.hero-lead{font-size:clamp(15.5px,2.1vw,17.5px);line-height:2;color:var(--body);margin-top:22px;max-width:660px;}
+.hero-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 20px 30px;flex-wrap:wrap;}
+.fig-info{font-size:10.5px;letter-spacing:.14em;color:var(--sub);line-height:2;text-transform:uppercase;white-space:nowrap;}
+.fig-info b{color:var(--ink);font-weight:700;}
+.toc{font-size:13px;color:var(--sub);line-height:2;}
+.toc a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--hair2);}
+.toc a:hover{color:var(--gold);}
+
+/* ---------- sections ---------- */
+section{padding:110px 0 0;}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.6vw,34px);line-height:1.5;margin-bottom:16px;}
+h2 .no{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--gold);display:block;margin-bottom:12px;}
+.sec-lead{color:var(--body);max-width:780px;margin-bottom:24px;}
+.sec-lead b{color:var(--ink);}
+.rule{border-top:1px solid var(--hair);margin-top:110px;}
+.src{font-size:12px;color:var(--sub);line-height:1.8;}
+h3.sub{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.6;margin:52px 0 12px;}
+p.body-t{color:var(--body);max-width:780px;}
+p.body-t b{color:var(--ink);}
+p.body-t+p.body-t{margin-top:14px;}
+
+/* ---------- diagram (FIG.) ---------- */
+.figbox{border:1px solid var(--hair);background:var(--panel);margin-top:26px;}
+.figbox .fig-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--hair);padding:13px 18px;flex-wrap:wrap;gap:4px;}
+.figbox .fig-head .fn{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold);}
+.figbox .fig-head .ft{font-family:var(--serif);font-size:16px;}
+.figbox .fig-head .fs{font-size:10.5px;letter-spacing:.12em;color:var(--sub);}
+.figbox svg{display:block;width:100%;height:auto;}
+.figbox .fig-cap{border-top:1px solid var(--hair);padding:13px 18px;font-size:12px;color:var(--sub);line-height:1.8;}
+
+/* ---------- legend rows ---------- */
+.lg{margin-top:8px;}
+.lg-row{border-top:1px solid var(--hair);padding:22px 0 20px;display:grid;grid-template-columns:120px 1fr;gap:4px 26px;}
+.lg-row:last-child{border-bottom:1px solid var(--hair);}
+.lg-mark{font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--ink);text-align:center;}
+.lg-mark.gold{color:var(--gold);}
+.lg-mark small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--sub);margin-top:4px;}
+.lg-row h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.55;margin-bottom:4px;}
+.lg-row p{font-size:14.5px;color:var(--body);max-width:760px;}
+.lg-row p b{color:var(--ink);}
+@media(max-width:640px){.lg-row{grid-template-columns:64px 1fr;}.lg-mark{font-size:20px;}}
+
+/* ---------- steps ---------- */
+.step{border-top:1px solid var(--hair);padding:34px 0 30px;display:grid;grid-template-columns:110px 1fr;gap:6px 18px;}
+.step:last-of-type{border-bottom:1px solid var(--hair);}
+.step .s-no{font-family:var(--serif);font-size:40px;color:var(--gold);line-height:1.15;}
+.step .s-no small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.22em;color:var(--sub);margin-top:6px;}
+.step h3{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.55;margin-bottom:8px;}
+.step p{font-size:15px;color:var(--body);max-width:760px;}
+.step p b{color:var(--ink);}
+.step p+p{margin-top:10px;}
+.step ul{list-style:none;margin-top:10px;}
+.step ul li{font-size:14.5px;color:var(--body);line-height:2;padding-left:20px;position:relative;max-width:740px;}
+.step ul li::before{content:"・";color:var(--gold);position:absolute;left:2px;}
+.step ul li b{color:var(--ink);}
+@media(max-width:720px){.step{grid-template-columns:60px 1fr;}.step .s-no{font-size:27px;}}
+.example{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin-top:16px;max-width:760px;}
+.example .ex-k{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold);margin-bottom:4px;}
+.example p{font-size:14.5px;color:var(--body);}
+.example p b{color:var(--ink);}
+
+/* ---------- diff grid（差分4区分） ---------- */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--hair);margin-top:26px;}
+.diff-cell{padding:26px 26px 22px;border-bottom:1px solid var(--hair);}
+.diff-cell:nth-child(odd){border-right:1px solid var(--hair);}
+.diff-cell:nth-last-child(-n+2){border-bottom:none;}
+.diff-cell .d-no{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold);margin-bottom:8px;}
+.diff-cell h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.55;margin-bottom:8px;}
+.diff-cell p{font-size:14.5px;color:var(--body);}
+.diff-cell p b{color:var(--ink);}
+.diff-cell p+p{margin-top:8px;}
+.diff-cell .act{border-top:1px dotted var(--hair2);margin-top:14px;padding-top:12px;}
+.diff-cell .act .a-k{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:4px;}
+@media(max-width:720px){.diff-grid{grid-template-columns:1fr;}.diff-cell:nth-child(odd){border-right:none;}.diff-cell:nth-last-child(-n+2){border-bottom:1px solid var(--hair);}.diff-cell:last-child{border-bottom:none;}}
+
+/* ---------- task catalog ---------- */
+.cat-head{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--ink);margin-top:64px;padding-top:20px;flex-wrap:wrap;}
+.cat-head .c-no{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--gold);}
+.cat-head h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.5;}
+.cat-head .c-note{font-size:12.5px;color:var(--sub);}
+.task{border-top:1px solid var(--hair);padding:28px 0 24px;}
+.task-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px;}
+.task-id{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--gold);white-space:nowrap;}
+.task h4{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.55;}
+.kind{font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:3px 10px;border:1px solid var(--hair2);color:var(--sub);white-space:nowrap;}
+.kind.j{border-color:var(--gold);color:var(--gold);}
+.task .row{display:grid;grid-template-columns:118px 1fr;gap:2px 20px;padding:8px 0;border-top:1px dotted var(--hair);}
+.task .row .k{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--sub);padding-top:5px;}
+.task .row .v{font-size:14.5px;color:var(--body);max-width:740px;}
+.task .row .v b{color:var(--ink);}
+.task .row .v ul{list-style:none;}
+.task .row .v ul li{padding-left:18px;position:relative;line-height:1.95;}
+.task .row .v ul li::before{content:"・";color:var(--gold);position:absolute;left:2px;}
+@media(max-width:640px){.task .row{grid-template-columns:1fr;}.task .row .k{padding-top:0;}}
+
+/* ---------- checklist ---------- */
+.check-wrap{border:1px solid var(--hair2);margin-top:26px;}
+.check-head{border-bottom:1px solid var(--hair);padding:16px 22px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;}
+.check-head .t{font-family:var(--serif);font-size:18px;}
+.check-head .s{font-size:11px;letter-spacing:.14em;color:var(--sub);}
+.check-group{padding:8px 22px 4px;}
+.check-group .g-t{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold);margin:18px 0 6px;}
+.check-item{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.8;color:var(--body);}
+.check-item:last-child{border-bottom:none;}
+.check-item .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--ink);margin-top:6px;}
+.check-item b{color:var(--ink);}
+.check-item .tid{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gold);white-space:nowrap;padding-top:4px;}
+.check-item .jm{color:var(--gold);font-weight:700;}
+.check-item .fill{border-bottom:1px solid var(--hair2);min-width:150px;display:inline-block;}
+.check-foot{padding:14px 22px 18px;font-size:12px;color:var(--sub);line-height:1.8;border-top:1px solid var(--hair);}
+
+/* ---------- footer ---------- */
+footer{margin-top:120px;border-top:1px solid var(--hair);padding:44px 0 60px;}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+.foot-grid .f-logo{font-weight:900;font-size:20px;}
+.foot-grid .f-logo span{color:var(--gold);}
+.foot-note{font-size:12px;color:var(--sub);line-height:1.9;max-width:560px;}
+.btn{display:inline-block;background:transparent;color:var(--ink);border:1px solid var(--ink);font-size:15.5px;font-weight:700;padding:13px 26px;text-decoration:none;line-height:1.4;white-space:nowrap;}
+.btn::after{content:"→";color:var(--gold);margin-left:12px;}
+.btn:hover{background:var(--ink);color:#000;}
+
+/* ---------- print：チェックリストを書き込める白地に ---------- */
+@media print{
+  body{background:#fff;color:#000;font-size:12.5px;}
+  header,.hero,.no-print{display:none!important;}
+  section{padding:26px 0 0;}
+  .rule{margin-top:26px;}
+  h2,h3.sub,.step h3,.lg-row h3,.task h4,.cat-head h3,.diff-cell h3{color:#000;}
+  h2 .no,.step .s-no,.check-group .g-t,.lg-mark.gold,.task-id,.cat-head .c-no,.diff-cell .d-no,.check-item .tid{color:#8a6d2f;}
+  .kind{border-color:#999;color:#555;}
+  .kind.j{border-color:#8a6d2f;color:#8a6d2f;}
+  .sec-lead,p.body-t,.step p,.step ul li,.lg-row p,.check-item,.task .row .v,.diff-cell p{color:#222;}
+  .step p b,.step ul li b,.lg-row p b,.check-item b,.sec-lead b,p.body-t b,.task .row .v b,.diff-cell p b{color:#000;}
+  .figbox,.check-wrap,.diff-grid{border-color:#999;background:#fff;}
+  .diff-cell{border-color:#999;}
+  .figbox svg{display:none;}
+  .check-item .box{border-color:#000;}
+  .src,.figbox .fig-cap,.check-foot,.foot-note,.task .row .k{color:#555;}
+  footer{border-top:1px solid #999;}
+  a{color:#000;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <div class="logo">reiclam<span>.</span></div>
+    <div class="head-note">AIO目的マップ（無料）<br>使い方の説明書</div>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="hero-topo" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g opacity="0.5">
+      <path d="M1050,60 C1180,40 1310,110 1330,210 C1350,310 1260,400 1140,410 C1020,420 930,350 940,250 C950,150 960,80 1050,60 Z" opacity="0.35"/>
+      <path d="M1065,105 C1160,90 1255,145 1268,225 C1281,305 1215,368 1128,375 C1041,382 978,325 986,242 C994,168 1000,118 1065,105 Z" opacity="0.5"/>
+      <path d="M1085,150 C1150,140 1210,180 1218,232 C1226,285 1180,325 1118,330 C1056,335 1015,292 1022,238 C1029,190 1035,158 1085,150 Z" opacity="0.7"/>
+      <path d="M1100,195 C1140,190 1172,212 1176,240 C1180,268 1152,290 1115,292 C1078,294 1058,268 1062,240 C1066,215 1072,198 1100,195 Z" opacity="0.9"/>
+    </g>
+    <g opacity="0.32">
+      <path d="M120,330 C210,300 320,330 350,410 C380,490 300,560 200,560 C110,560 50,505 65,435 C75,385 60,355 120,330 Z"/>
+      <path d="M140,375 C205,355 285,378 305,432 C325,486 265,530 195,528 C130,526 92,485 102,438 C110,402 100,388 140,375 Z"/>
+    </g>
+    <g opacity="0.22">
+      <path d="M480,90 C560,70 650,95 668,155 C686,215 620,265 545,262 C470,259 425,215 438,160 C448,118 440,100 480,90 Z"/>
+      <path d="M505,120 C565,108 625,126 638,168 C651,210 600,242 545,240 C492,238 462,205 470,165 C478,135 472,128 505,120 Z"/>
+    </g>
+    <circle cx="1118" cy="242" r="4" fill="#F4F1EA"/>
+    <circle cx="1118" cy="242" r="11" fill="none" stroke="#F4F1EA" stroke-width="1" opacity="0.6"/>
+    <circle cx="205" cy="455" r="3.5" fill="#F4F1EA" opacity="0.85"/>
+    <circle cx="545" cy="180" r="3" fill="#F4F1EA" opacity="0.6"/>
+    <line x1="1118" y1="242" x2="560" y2="182" stroke="#F4F1EA" stroke-width="0.7" opacity="0.35"/>
+    <line x1="1118" y1="242" x2="212" y2="448" stroke="#F4F1EA" stroke-width="0.7" opacity="0.3"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="kicker">AIO PURPOSE MAP — FIELD GUIDE</div>
+    <h1>地図は、<span class="u">対策の出発点</span>です。</h1>
+    <p class="hero-lead">ダウンロードした目的マップを手元に置いて、読み進めてください。この説明書は、地図の読み方、自社とライバルの2枚を並べる差分調査、そして地図から発生する対策タスクの全部を書いた実用書です。タスクは全件、「現場の作業で完結するもの」と「経営的な判断が必要なもの」に仕分けてあります。経営判断のタスクには、決めるべき論点を全部書きました。</p>
+  </div>
+  <div class="wrap hero-foot">
+    <div class="toc">
+      <a href="#read">01 地図の読み方</a>　<a href="#diff">02 差分調査</a>　<a href="#catalog">03 対策タスク全カタログ</a>　<a href="#partner">04 経営判断の伴走について</a>　<a href="#checklist">05 対策チェックリスト</a>
+    </div>
+    <div class="fig-info">FIG. 00 — COVER<br><b>THE MAP IS THE STARTING POINT</b></div>
+  </div>
+</div>
+
+<!-- ================= 01 地図の読み方 ================= -->
+<section id="read">
+  <div class="wrap">
+    <h2><span class="no">01 — HOW TO READ</span>地図の読み方</h2>
+    <p class="sec-lead">地図の絵には、ひとつひとつ意味があります。線の濃さ、点の色、言葉の大きさのひとつひとつが、根拠の強さと対応しています。まず、この対応を覚えてください。対応を知らずに眺めると、地図はただの絵に見えます。</p>
+
+    <div class="figbox">
+      <div class="fig-head">
+        <span class="fn">FIG. 01</span>
+        <span class="ft">地図の部品と、その意味</span>
+        <span class="fs">SCALE: NOTATION ／ NORTH: UP</span>
+      </div>
+      <svg viewBox="0 0 1080 430" role="img" aria-label="目的マップの読み方を示す図。等高線の山、白い点、金の星、二重丸、空白の領域">
+        <g fill="none" stroke="#F4F1EA">
+          <path d="M120,90 C240,55 380,80 420,170 C460,260 380,350 250,358 C130,365 40,290 55,195 C65,130 60,108 120,90 Z" opacity="0.3"/>
+          <path d="M140,125 C240,100 350,120 382,190 C414,262 350,328 248,333 C150,338 82,278 94,198 C102,152 100,140 140,125 Z" opacity="0.45"/>
+          <path d="M165,160 C245,142 325,158 350,208 C375,260 325,305 250,308 C178,311 128,266 138,210 C145,178 142,168 165,160 Z" opacity="0.65"/>
+          <path d="M195,195 C250,184 300,196 315,226 C330,258 295,282 248,283 C202,284 172,258 180,226 C186,206 184,199 195,195 Z" opacity="0.85"/>
+        </g>
+        <g fill="none" stroke="#F4F1EA" opacity="0.35">
+          <path d="M600,110 C700,85 810,105 838,175 C866,245 795,315 695,318 C600,321 540,262 552,190 C560,142 552,125 600,110 Z"/>
+          <path d="M640,160 C715,142 790,158 808,205 C826,252 772,292 698,293 C628,294 585,252 594,204 C600,175 598,168 640,160 Z"/>
+        </g>
+        <line x1="248" y1="238" x2="690" y2="222" stroke="#F4F1EA" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="248" cy="238" r="5" fill="#F4F1EA"/>
+        <circle cx="690" cy="222" r="4.5" fill="#F4F1EA" opacity="0.9"/>
+        <circle cx="330" cy="180" r="4" fill="none" stroke="#F4F1EA" stroke-width="1.6"/>
+        <circle cx="330" cy="180" r="8.5" fill="none" stroke="#F4F1EA" stroke-width="1.2"/>
+        <text x="742" y="150" font-size="30" fill="#C0A062">★</text>
+        <text x="150" y="52" font-family="'Hiragino Mincho ProN','Yu Mincho',serif" font-size="25" fill="#F4F1EA">損したくない</text>
+        <text x="600" y="66" font-family="'Hiragino Mincho ProN','Yu Mincho',serif" font-size="19" fill="#F4F1EA" opacity="0.75">初めての選び方を知りたい</text>
+        <text x="742" y="182" font-family="'Hiragino Mincho ProN','Yu Mincho',serif" font-size="15" fill="#F4F1EA">機会（金の星）</text>
+        <text x="352" y="168" font-family="'Hiragino Mincho ProN','Yu Mincho',serif" font-size="14" fill="#F4F1EA" opacity="0.9">機会候補</text>
+        <rect x="880" y="250" width="170" height="120" fill="none" stroke="#45423B" stroke-width="1" stroke-dasharray="4 5"/>
+        <text x="896" y="300" font-family="'Hiragino Mincho ProN','Yu Mincho',serif" font-size="16" fill="#9A968C">まだ測っていない場所</text>
+        <text x="896" y="326" font-size="11" fill="#9A968C">線は引かない ＝ 未観測・未測定</text>
+        <g font-size="12" fill="#C0A062" font-weight="700">
+          <text x="60" y="395">① 等高線の密度 ＝ 根拠の強さ</text>
+          <text x="330" y="395">② 白い点 ＝ 目的</text>
+          <text x="520" y="395">③ 言葉の大きさ ＝ 根拠の強さ</text>
+          <text x="790" y="395">④ 線のない場所 ＝ 分からない場所</text>
+        </g>
+      </svg>
+      <div class="fig-cap">図の約束事：測っていない場所には線を引きません。空白が「分からない」の正直な表し方です。PDFの地図にも、同じ凡例（FIG. 01）が付いています。</div>
+    </div>
+
+    <div class="lg">
+      <div class="lg-row">
+        <div class="lg-mark">〜<small>CONTOUR</small></div>
+        <div>
+          <h3>等高線の密度 ＝ その目的の「量」の根拠の強さ</h3>
+          <p>目的の集まりを山として描きます。線が密な山ほど、その目的に人が集まっている根拠（観測の記録や検索の実数など）が強い場所です。逆に、根拠が無い場所には線を引かず、黒いままにします。<b>描かれていないことは「無い」ことではなく「まだ測っていない」ことです。</b></p>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-mark">・<small>PURPOSE</small></div>
+        <div>
+          <h3>目的 ＝ 買う人が、買う前に叶えたいこと・解消したい困りごと</h3>
+          <p>白い点ひとつが、目的ひとつです。点のそばに明朝で置かれた言葉が、その目的の「地名」です。目的とは、商品名や検索キーワードではなく、<b>「損したくない」「初めてでも失敗したくない」のように、買う人の言葉で書かれた、買う前に達成したいこと</b>です。言葉の大きさは、その目的の量の根拠の強さで決まります。根拠の無い大きさは付けません。</p>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-mark gold">★<small>OPPORTUNITY</small></div>
+        <div>
+          <h3>金の星 ＝ 正式な「機会」</h3>
+          <p>金で光る点は、<b>市場の大きさ（量）×空白（答える者がいない）×手持ち（自社がすでに持つ商品・能力で届く）の3点がそろった目的</b>だけです。3点のどれかひとつでも欠けたら、金にはなりません。あなたの地図で金の星が無い場合、それは「商機が無い」のではなく「まだ3点がそろっていない」という測量の結果です。</p>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-mark">◎<small>CANDIDATE</small></div>
+        <div>
+          <h3>二重丸 ＝ 機会候補（機会とは別の印）</h3>
+          <p>二重丸は、その会社の公開情報にある商品・サービス（手持ち）との接続だけが確認できた目的です。<b>量が未測定、空白が未観測の間は、機会候補のまま</b>です。候補は「測れば機会に上がるかもしれない場所」の目印として使ってください。候補を機会と読み違えるのが、この地図で一番起きやすい誤読です。</p>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-mark">数<small>SIZE</small></div>
+        <div>
+          <h3>大きさ「未測定」＝ 目的は見つかったが、量を測る根拠がまだ無い</h3>
+          <p>目的の一覧で、大きさが「未測定」になっているものは、<b>その目的で相談する人がどれくらいいるか、まだ測れていない</b>という意味です。測っていない大きさを、市場の大きさなどで代用して見せることはしません。未測定の目的は「大きさが分からない目的」です。扱いの優先順位は、測れたあとに決まります。</p>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-mark">席<small>BLANK</small></div>
+        <div>
+          <h3>空白の判定は4つだけ。「未観測」は判定の材料がまだ無い</h3>
+          <p>目的ごとに「答えの席が空いているか」を判定します。<b>空白</b>＝答える者が観測の記録で確認できない。<b>競合が薄い</b>＝答える者はいるが、正面から答えている者が少ない。<b>占有済み</b>＝すでに誰かが席を占めている。<b>未観測</b>＝判定する観測の記録がまだ無い。根拠の無い判定は「未観測」にし、推測で「空白」とは言いません。今の自動生成の地図では、空白は全件「未観測」、大きさは全件「未測定」と正直に分けています。ここが、この地図の現在地です。</p>
+        </div>
+      </div>
+    </div>
+    <p class="src" style="margin-top:18px;">判定の定義の出典：AIO目的マップ（無料）ページ本文「空白の判定」「数字の付け方」（自社版マップv3の集計に基づく）。見本（レイクラム自社版v3）では、目的34件のうち空白2件／競合が薄い5件／占有済み1件／未観測26件、大きさに実測の裏付けがある目的21件／未測定13件でした。</p>
+
+    <h3 class="sub">この地図の限界（先に書きます）</h3>
+    <p class="body-t">この地図の目的は、<b>会社の公開情報からの推定</b>です。AIへ実際に質問を投げて確かめる観測（実測観測）は、まだ入っていません。だから、この地図だけで「対策が当たった」とは言えません。地図は出発点であり、当たったかどうかは、第3章の「測る」タスク（再現観測）で確かめます。観測の記録が貯まるほど、「未観測」「未測定」は判定済みに変わっていきます。分からない場所を、分かる場所に変える作業そのものが、地図の精度を上げる唯一の方法です。</p>
+    <p class="src" style="margin-top:14px;">観測の種類の区別（実際の顧客相談／再現観測／目的の推定）は、AIO目的マップ（無料）ページ本文「この地図の限界」の整理によります。再現観測は、想定した質問を実際にAIへ投げた結果であり、買う人がAIへ入力した言葉そのものの観測とは別物です。記録には「再現観測」と明記して分けてください。</p>
+
+    <h3 class="sub">想定する買う人を磨く</h3>
+    <p class="body-t">この地図には、もうひとつ読みどころがあります。<b>地図の精度は、「想定する買う人」の精度で決まります。</b>想定する買う人とは、その会社の買う人を「誰で（立場）、人生のどの時期にいて（ライフステージ）、どんな場面で買おうとしているか」で言葉にしたものです。地図の目的は全部、この想定の上に立っています。想定が変われば、目的の顔ぶれそのものが変わります。例えば同じ贈り物の店でも、想定を「贈る側」に置くか「使う側」に置くかで、出てくる目的は別のものになります。</p>
+    <p class="body-t">だから、地図が粗く見えるとき、自分の知っているお客様とずれて見えるときは、<b>まず想定を疑ってください。</b>地図の冒頭には、その地図が置いた「想定する買う人」が書かれています。そこに書かれた立場・ライフステージ・場面が自社の実際の客とずれていれば、地図の粗さは想定の粗さです。想定の精度が上がれば、地図の精度も上がります。粗さは、想定を磨く作業の入口として使えます。</p>
+    <p class="body-t">磨き方は、実際の客と照らすことです。自社で実際に買った人が「誰で、何のために、どんな場面で買ったか」を、問い合わせ・注文・営業の記録から拾い、地図の想定と並べます。想定に無い立場や場面が実際の客にあれば、そこが想定の更新点です。想定を直したら、その想定で地図を作り直してください。作り直した地図と前の地図を並べると、目的の顔ぶれがどう変わったかが見えます。<b>想定の違いが、地図の違いとして目で確かめられる</b>ことが、この地図の仕組みです。この検証と更新は、第3章のタスク（T-18）として、「回し続ける」区分に入れてあります。</p>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= 02 差分調査 ================= -->
+<section id="diff">
+  <div class="wrap">
+    <h2><span class="no">02 — DIFFERENCE</span>差分調査：2枚の地図を並べる</h2>
+    <p class="sec-lead">地図は1枚でも使えますが、2枚並べると読み取れる量が変わります。<b>自社の地図と、ライバルの地図を並べて、目的ごとに「どちらが答えているか」を仕分ける</b>のが差分調査です。目的は、どの会社のものでもありません。同じ目的を持つお客様は、相手のお客様にも、自社のお客様にもなり得ます。差分は、そのお客様への答えの席が、いま誰のものかを示します。</p>
+
+    <div class="step">
+      <div class="s-no">1<small>STEP</small></div>
+      <div>
+        <h3>2枚の地図を作る</h3>
+        <p>まず、自社のURLを入れて自社の地図を作ります。次に、ライバルのURLを入れて、相手の地図を作ります。2枚とも、公開情報から同じ物差しで作られるので、並べて比べられます。相手を何社見るか、どの会社を相手と見るかは、作業の前に決めることがあります（第3章の J-01）。ブランドや事業ごとにサイトが分かれている会社は、サイトごとに地図が変わります。比べたい事業のサイト同士を並べてください。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s-no">2<small>STEP</small></div>
+      <div>
+        <h3>目的を突き合わせて、4つに分ける</h3>
+        <p>2枚の目的の一覧を突き合わせます。言葉の言い回しが違っても、<b>買う人の困りごとが同じなら、同じ目的として並べます</b>。各目的について、自社のサイトと相手のサイトを実際に開き、「答えている／触れているだけ／答えていない」の判定を両社分つけます（判定のやり方は第3章の T-03）。そのうえで、目的を次の4区分に仕分けてください。</p>
+      </div>
+    </div>
+
+    <div class="diff-grid">
+      <div class="diff-cell">
+        <div class="d-no">区分 1 — RIVAL ONLY</div>
+        <h3>相手だけが答えている目的</h3>
+        <p><b>読み方：</b>その目的で相談するお客様は、相手の答えに出会い、自社の答えには出会いません。席は相手のものです。自社に「答えていない」目的があること自体は珍しくありません。売る側は商品の説明は書きますが、買う人の目的への答えは書き忘れるからです。</p>
+        <p class="act"><span class="a-k">取るべき行動</span>自社の手持ちで届く目的なら、受け皿を作る対象の最優先候補です（T-05 → J-02）。届かない目的は、無理に追わず「やらない」と決める対象として印を残します（J-04）。</p>
+      </div>
+      <div class="diff-cell">
+        <div class="d-no">区分 2 — YOURS ONLY</div>
+        <h3>自分だけが答えている目的</h3>
+        <p><b>読み方：</b>自社だけが席を持っている場所です。強みは、持っていること自体よりも、<b>AIの答えの中でその席が自社のものとして出続けているか</b>で決まります。ページがあっても、AIに引用されなければ席は空席同然です。</p>
+        <p class="act"><span class="a-k">取るべき行動</span>再現観測で、席が守れているか、紹介の言葉が目的に合っているかを確かめます（T-12）。相手が参入してきたら区分4に移ります。手放さないための維持が、この区分の仕事です。</p>
+      </div>
+      <div class="diff-cell">
+        <div class="d-no">区分 3 — BLANK</div>
+        <h3>両方とも答えていない空白</h3>
+        <p><b>読み方：</b>その目的で相談する人が、まだ誰の答えにも出会えていない場所です。先に答えを用意した会社が、そのまま席を取ります。ただし、両社とも答えていない理由が「お客様が本当は少ない目的だから」の場合もあります。量が未測定の間は、大きさの判断は保留です。</p>
+        <p class="act"><span class="a-k">取るべき行動</span>自社の手持ちで届くものから、小さく先に置きます。量の根拠を集めるタスク（T-14）と並行し、測れてから本腰を入れる順番にしてください。</p>
+      </div>
+      <div class="diff-cell">
+        <div class="d-no">区分 4 — BATTLEGROUND</div>
+        <h3>両方が答えている主戦場</h3>
+        <p><b>読み方：</b>両社とも答えを持ち、AIの答えの席を取り合っている場所です。ここでは「答えがあるか」では差がつきません。<b>どちらの答えが、買う人の問いに正面から応え、根拠を示しているか</b>で席が決まります。</p>
+        <p class="act"><span class="a-k">取るべき行動</span>相手の答えと自社の答えを並べて読み、問いの置き方・数字の根拠・出典の示し方で負けている点を直します（T-09）。観測で紹介文を比べ、言葉の差を記録してください（T-12／T-13）。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">読み違えないための注意</h3>
+    <div class="step">
+      <div class="s-no">!<small>NOTE</small></div>
+      <div>
+        <ul>
+          <li>差分は、<b>公開情報からの推定同士の比較</b>です。相手の内部の事情（実際の売上、注力分野、やめた理由）は分かりません。相手が「答えていない」のは、意図的にやっていない場合もあります</li>
+          <li>相手の地図の機会候補（◎）は、相手の手持ちとの接続です。自社の候補として使うときは、必ず自社の手持ちで引き直してください（T-05）</li>
+          <li>差分調査は、<b>まだ答えに出会えていないお客様に、先に答えを用意する</b>ために使います。相手の弱点探しと、相手の模倣は、この表の使い道に入りません</li>
+          <li>差分は、作った時点の姿です。相手のサイトが変われば差分も変わります。再生成と読み直しは、第3章の「回し続ける」タスクに入っています（T-16）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= 03 対策タスク全カタログ ================= -->
+<section id="catalog">
+  <div class="wrap">
+    <h2><span class="no">03 — FULL CATALOG</span>対策タスク全カタログ</h2>
+    <p class="sec-lead">地図から発生する対策タスクの全部です。全27件。<b>お客さんのタスクやTODOは、そのまま、その会社の悩みの形です。</b>だからこのカタログでは、各タスクを2つに仕分けました。<b>「現場の作業」</b>は、手順が決まれば現場で完結するもの。<b>「経営判断」</b>は、会社の資源の張り方や方針そのものを決めるもので、現場では完結しません。経営判断のタスクには金の印（◆）を付け、決めるべき論点を全部書きました。方法の出し惜しみはしません。タスクも論点も、ここに全部あります。</p>
+    <p class="body-t">進め方は、AからEの順が基本です。ただし全部を一度にやる必要はありません。地図の仕事は、やる順番を決めることです。番号は、チェックリスト（第5章）と対応しています。</p>
+
+    <!-- ===== A 地図を用意する ===== -->
+    <div class="cat-head">
+      <span class="c-no">CATALOG A</span>
+      <h3>地図を用意する</h3>
+      <span class="c-note">作業 5件 ／ 経営判断 1件</span>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-01</span><h4>自社の地図を作る</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">自社のURLを目的マップジェネレーターに入れて地図を生成し、PDFで保存する。ブランドや事業ごとにサイトが分かれている場合は、サイトごとに1枚作る。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">入れるURLは、お客様が実際に着く入口（トップページ）を選ぶ。複数サイトがある会社は、比べたい事業の単位で分ける。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">自社の目的マップ（PDF）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-01</span><h4>ベンチマークする相手を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>どの会社を「並べて比べる相手」とするか。</b>同じ商品を売る直接の相手か、お客様の相談の席を取り合う相手かで、並べる顔ぶれが変わる</li>
+        <li><b>カテゴリの切り方をどう置くか。</b>相手の選び方は、そのまま自社の市場の定義になる。広く切れば相手は増え、狭く切れば差分は具体になる</li>
+        <li><b>何社まで見るか。</b>見る相手が増えるほど、差分の読み取りと更新の手間が増える</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">お客様が実際に比べている相手は誰か。営業現場の声、問い合わせで名指しされる会社、見積もりの相見積もり先が、いちばん確かな根拠になる。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">ベンチマーク相手の一覧（理由つき）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-02</span><h4>ライバルの地図を作る</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">J-01で決めた相手のURLを入れて、相手の地図を作る。自社と同じ物差しで作られるため、そのまま並べられる。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">比べる事業のサイト同士を対応させる。相手のコーポレートサイトと自社のブランドサイト、のような単位のずれた組み合わせにしない。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">ライバルの目的マップ（PDF、相手の社数分）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-03</span><h4>目的ごとの回答状況を判定する</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">目的の一覧をひとつずつ自社サイトと照らし、3つに仕分ける。<b>答えている</b>＝その目的に正面から答えるページがある。<b>触れているだけ</b>＝言葉は出てくるが、買う人の困りごとに答える形になっていない。<b>答えていない</b>＝応える場所がどこにも無い。差分調査では、相手のサイトにも同じ判定をつける。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">会社案内や商品説明の中に言葉が埋もれているだけのものは「答えている」に入れない。買う人の問いに、そのまま答えになっているかで判定する。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">回答状況の一覧（目的ごとの判定つきリスト）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-04</span><h4>差分表を作る</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">自社と相手の目的を突き合わせ、第2章の4区分（相手だけ／自分だけ／両方とも空白／主戦場）に仕分ける。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">言葉の言い回しが違っても、買う人の困りごとが同じなら同じ目的として並べる。判定は両社のサイトを実際に開いてつける。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">差分表（4区分の一覧）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-05</span><h4>機会候補を自社の手持ちで引き直す</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">二重丸の機会候補と、差分で見つけた目的の全部について、自社の商品・サービス・実績・知識・設備（手持ち）で届くかを確認する。相手の地図の候補は、相手の手持ちとの接続なので、そのまま自社の候補にはしない。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">今ある手持ちで、今すぐ答えが作れるか。新しい商品を作らなくてよいものが先になる。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">手持ち接続の一覧（目的ごとに「届く／届かない」）</div></div>
+    </div>
+
+    <!-- ===== B 順番と範囲を決める ===== -->
+    <div class="cat-head">
+      <span class="c-no">CATALOG B</span>
+      <h3>順番と範囲を決める</h3>
+      <span class="c-note">この区分は全件、経営判断です</span>
+    </div>
+    <p class="body-t" style="margin-top:14px;">Bの4件は、地図の使い方の中でいちばん会社の悩みが濃い場所です。タスクの形をしていますが、中身は「限られた人と時間を、どの目的に張るか」という経営の判断そのものです。論点を全部書きます。</p>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-02</span><h4>対策の優先順位を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>量が未測定の段階で、何を根拠に順番を付けるか。</b>大きさが分からない目的同士では、手持ちで届く速さ、お客様の困りごとの深さ、差分の区分（空白か、主戦場か）が根拠になる</li>
+        <li><b>短期の売上に近い目的と、空白を先に取る目的の配分をどうするか。</b>前者は早く数字に出て、後者は席を取る投資になる。どちらかだけに寄せると、もう一方が痩せる</li>
+        <li><b>何件までを今期の対象にするか。</b>対象を広げるほど、1件あたりの作り込みと観測が薄くなる</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">差分表（T-04）と手持ち接続の一覧（T-05）。この2つがそろっていれば、順番の議論は感覚ではなく材料でできます。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">優先順位つきの対策リスト</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-03</span><h4>最初の一手を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>どの目的に、人と時間を最初に張るか。</b>最初の一手は、効果の確かめ方まで含めて1つに絞る。同時に複数を直すと、どれが効いたか分からなくなる</li>
+        <li><b>その目的は「誰の、どんな場面の、どんな困りごと」かを一文で言えるか。</b>言えない目的は、ページの設計図にならない</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">J-02の優先順位と、効果を観測で確かめられるかどうか（第3章Dの体制）。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">最初の一手の宣言文（目的を一文で書いたもの）</div></div>
+      <div class="example" style="margin-top:14px;">
+        <div class="ex-k">実例 — 見本（レイクラム自社版）の最初の一手</div>
+        <p>目的「自店・自社がAIにすすめられているか知りたい」への最初の一手は、<b>「観測した質問について、答えに現れた相手を全件記録する台帳を作る」</b>でした。大きな施策ではなく、まず「誰が席に座っているか」が分かる記録を作ることから始めています。（出典：見本ページ「機会リスト」の「最初の一手」）</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-04</span><h4>やらない目的を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>手持ちで届かない目的を、捨てるか、将来の課題に回すか。</b>印だけ付けて放置された目的は、現場の迷いとして残り続ける</li>
+        <li><b>自社のお客様像と合わない目的に、手を出さないと決めるか。</b>地図にある目的の全部が、自社の商機とは限らない</li>
+        <li><b>相手だけが答えている目的（区分1）を、あえて追わないと決める場合、その理由を何に置くか</b></li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">手持ち接続の一覧（T-05）と、自社が誰の会社でありたいかという方針。数字だけでは決まらない論点です。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">「やらない」と決めた目的の一覧（理由つき）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-05</span><h4>手持ちを新しく作るか決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>届かない目的のために、商品開発・提携・仕入れ・採用の投資をするか。</b>地図は「届かない目的」の存在を示すだけで、投資の可否は会社の判断です</li>
+        <li><b>投資の回収を、どの目的の量で見るか。</b>量が未測定の目的への投資は、先に測ること（T-14）が順番として先に来ます</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">その目的の量の根拠（T-14）と、自社の資本と時間の配分の全体像。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">投資の判断記録（やる／やらないと、その根拠）</div></div>
+    </div>
+
+    <!-- ===== C 答えを作る ===== -->
+    <div class="cat-head">
+      <span class="c-no">CATALOG C</span>
+      <h3>答えを作る</h3>
+      <span class="c-note">作業 5件 ／ 経営判断 2件</span>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-06</span><h4>受け皿ページを設計する</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">決めた目的1つに対して、受け皿を1つ設計する。順番は<b>「問い → 答え」</b>。ページの最初に、買う人の問い（置かれている場面と困りごと）が見えるようにし、そのあとに答えを置く。会社の主張や看板文句から始めない。問いは、読み手が置かれている場面そのものを画面に出して感じさせるのが本筋で、「あなたの問いは〜ですか」と1行足すだけでは足りません。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">最初の画面（スクロールなし）で、来た人が「これは自分の問いのページだ」と分かるか。目的1つに受け皿1つ。複数の目的を1ページに詰め込まない。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">ページの設計図（画面ごとに、見えるもの／読み手が感じること／次の行動）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-07</span><h4>根拠の数字を集める</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">ページに置く価格・条件・比べ方の数字を、公式情報（メーカー資料、公式サイト、公的機関の資料）から取り、出典と確認した日付を付ける。価格は、送料や継続の総額まで含めた「払う総額」でそろえる。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">出典の無い数字は置かない。数字の鮮度（いつの確認か）が分かる形にする。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">数字と出典の一覧（確認日つき）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-08</span><h4>ページを制作し、公開する</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">設計図どおりにページを作り、公開する。<b>答えは計算して先に置く。</b>サイト側がすでに知っている数字は結果を先に示し、来た人に入力や計算をさせない。条件の違いは、選ぶだけの形で切り替える。公開後は、PC幅とスマホ幅の実画面で表示を確認し、シェアしたときのサムネイル（OGP）が出ることまで確かめる。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">最初の画面で、来た人が嫌な思いをしないか。文字と枠だけの画面、会社の問いを押し付ける見出しは、それだけで不合格です。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">公開ページ（実画面の確認済み）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-09</span><h4>既存ページを「答えている」に書き直す</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">T-03で「触れているだけ」になったページを、目的に正面から答える形に書き直す。主戦場（区分4）では、相手の答えと並べて読み、問いの置き方・数字の根拠・出典の示し方で負けている点を直す。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">会社案内・商品説明の中に埋もれた答えを、買う人の問いの形で前に出せているか。新規に作るより、既存の書き直しが早い場合はこちらが先です。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">書き直したページ</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-10</span><h4>サイト内の導線を地図に合わせる</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">どの問いがどのページに着くかを地図で決め、入口（トップページ、カテゴリページ）からの導線をそれに合わせて直す。地図の外にあって問いの割り当ての無いページは、割り当てを決めるか、役割を見直す。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">目的1つに受け皿1つの対応が、サイト全体で崩れていないか。同じ問いに複数のページが競合していないか。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">問いとページの対応表</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-06</span><h4>価格と条件の開き方を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>価格の総額、送料、解約・返品の条件を、買う前にどこまで先に開くか。</b>これはページの作りの問題ではなく、会社の方針そのものです</li>
+        <li><b>開くことで短期に失うものと、開くことで得る信頼の配分をどう見るか。</b>条件の分かりにくさは、消費者が日々困っていることの中心にあります</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">自社の返品・解約の実績と、お客様から実際に寄せられている条件への問い合わせの内容。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">開示の方針（ページに書く条件の範囲の決定）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-07</span><h4>「買わなくていい」と書く範囲を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>その人にはまだ早い、買う必要が無い、という結論を、自社のページでどこまで言い切るか。</b>売るためのページではなく買う人のための答えのページにすることが、AIに引用される理由になります。ただし、言い切る範囲は会社が決めることです</li>
+        <li><b>短期の売上と、答えへの信頼の配分をどうするか</b></li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">自社の商品が「買わない」という結論でもお客様との関係を保てる事業かどうか、という事業の性質そのもの。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">答えの書き方の方針（書く範囲の決定）</div></div>
+    </div>
+
+    <!-- ===== D 測る ===== -->
+    <div class="cat-head">
+      <span class="c-no">CATALOG D</span>
+      <h3>測る（量・空白・出現）</h3>
+      <span class="c-note">作業 4件 ／ 経営判断 1件</span>
+    </div>
+    <p class="body-t" style="margin-top:14px;">地図の「未測定」「未観測」を判定済みに変える区分です。ここで行うのは<b>再現観測</b>——想定した質問を実際にAIへ投げて記録する方法です。レイクラムが自社の地図で使っている方法を、そのまま全部書きます。</p>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-11</span><h4>目的を、質問の言葉に変える</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">対策した目的を、お客様がAIへそのまま入力しそうな質問文に直す。1目的につき、言い回しの違う質問を複数作る。例：目的「自社がAIにすすめられているか知りたい」なら、相談の形は「○○（カテゴリ）で評判のよい会社を教えて」のように、買う側の相談として組み立てる。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">会社の言葉ではなく、買う人の言葉で書く。商品名を先に置く質問は、買うと決めた後の確認になりやすいので、迷い・不安の段階の相談になっているかを見る。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">質問文のセット（目的ごと、複数の言い回し）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-12</span><h4>再現観測を行う</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">ChatGPT、Geminiなど、お客様が使っているAIに質問を投げる。出てきた答えは要約せず、そのまま記録する。対策の前と後で、同じ質問を投げ直し、席の動きを見る。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">記録するのは「自社が出たか／出なかったか、出た場合はどの順番・どんな言葉で紹介されたか、代わりに誰が出たか」。相手の顔ぶれの変化も成績のうちです。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">観測の記録（T-13の台帳に蓄積）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-13</span><h4>観測台帳をつける</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">観測の結果を台帳に貯める。列は「質問文／投げた日／AIの種類／自社が出たか／出た相手（全件）／自社の紹介文」の6つで足りる。「自社が出たか」だけの記録にしないことが要点で、誰が席に座っているかが分からなければ、直すページの順番が決まらない。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">記録には「再現観測」と明記し、実際の顧客相談の記録と混ぜない。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">観測台帳</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-14</span><h4>量の根拠を集める</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">「未測定」の目的について、その目的で相談する人の大きさを裏付ける根拠を集める。検索の月間推定、自社に寄せられる問い合わせの件数、観測で同じ目的の質問が立つ頻度などが材料になる。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">根拠の種類（実測か、推定か）を分けて記録する。測っていない大きさを、市場の大きさで代用しない。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">量の根拠の一覧（目的ごとに、未測定 → 根拠あり へ更新）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-08</span><h4>観測の体制を決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>観測の頻度と、対象にするAIの範囲をどこまで広げるか。</b>観測は続けて初めて「席の動き」が見える。一度きりの観測に、判定の根拠としての力は無い</li>
+        <li><b>担当と時間をどう確保するか。</b>観測は手作業の積み重ねであり、誰の仕事として置くかで継続が決まる</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">対策中の目的の件数と、1回転（地図 → 対策 → 観測 → 見直し）にかかる実時間の実績。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">観測の運用決め（頻度・対象・担当）</div></div>
+    </div>
+
+    <!-- ===== E 回し続ける ===== -->
+    <div class="cat-head">
+      <span class="c-no">CATALOG E</span>
+      <h3>回し続ける</h3>
+      <span class="c-note">作業 4件 ／ 経営判断 1件</span>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-15</span><h4>定点観測を回す</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">J-08で決めた頻度で、同じ質問セットを投げ直し、台帳に記録し続ける。自社が出るようになったか、紹介の言葉が目的に合う内容に変わったか、相手の顔ぶれが変わったかを見る。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">出なければ、答えのページのどこが足りないか（問いの置き方か、根拠の数字か、出典か）を見直し、直して、また投げる。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">席の動きの記録（前後比較）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-16</span><h4>地図を作り直して、差分を読み直す</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">自社や相手のサイトが変わったら、地図を再生成し、差分表（T-04）を更新する。相手が新しい答えを置いた目的は、区分が主戦場へ移る。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">作り直しのきっかけは、相手のサイトの更新、自社の新商品・新ページの公開、カテゴリの動き。定期の作り直しと、きっかけベースの作り直しを併用する。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">更新された差分表</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-17</span><h4>次の対策候補を出す</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">観測と差分の結果から、次の回転の対策候補を一覧にして出す。候補を出すところまでが現場の仕事で、順番と一手を決める判断はJ-02／J-03に戻ります。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">候補には、差分の区分と手持ちの接続と観測の結果を添える。材料の無い候補は出さない。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">次の対策候補の一覧（材料つき）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">T-18</span><h4>想定する買う人を検証し、更新する</h4><span class="kind">現場の作業</span></div>
+      <div class="row"><div class="k">やること</div><div class="v">地図の冒頭に置かれた「想定する買う人」（立場・ライフステージ・場面）を、自社の実際の客と照らして検証する。実際に買った人が「誰で、何のために、どんな場面で買ったか」を、問い合わせ・注文・営業の記録から拾い、想定と並べる。ずれていれば想定を書き直し、書き直した想定で地図を作り直して、前の地図と並べて目的の顔ぶれの変化を見る。</div></div>
+      <div class="row"><div class="k">判断の基準</div><div class="v">想定の書き直しは、実際の客の記録を根拠にする。思い込みや理想の客像で書き換えない。地図が粗く見える・自社の客とずれて見える場合は、地図そのものより先に、想定のずれを疑う。想定の精度が上がれば、地図の精度も上がる。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">更新した「想定する買う人」の一文と、想定変更前後の地図の比較メモ（変わった目的／変わらなかった目的）</div></div>
+    </div>
+
+    <div class="task">
+      <div class="task-head"><span class="task-id">J-09</span><h4>続ける範囲と、見切りを決める</h4><span class="kind j">◆ 経営判断</span></div>
+      <div class="row"><div class="k">論点</div><div class="v"><ul>
+        <li><b>成果の定義をどう置くか。</b>AIの答えに出ること、紹介の言葉が変わること、問い合わせ、売上。どの数字で「効いた」とするかで、続ける判断が変わる</li>
+        <li><b>何回転まで回して、どの状態で見切りをつけるか。</b>出ない目的に出続けることにも、早くやめることにも、それぞれ代償がある</li>
+        <li><b>回転の速度をどう保つか。</b>1回転の時間が長い会社は、観測の回数そのもので負ける</li>
+      </ul></div></div>
+      <div class="row"><div class="k">根拠にするもの</div><div class="v">観測台帳に貯まった席の動きの記録と、1回転ごとの実績。感覚ではなく記録で判断できることが、台帳をつける理由です。</div></div>
+      <div class="row"><div class="k">成果物</div><div class="v">継続・見切りの判断記録</div></div>
+    </div>
+
+    <p class="src" style="margin-top:26px;">カタログの実例・定義の出典：空白の判定方法と観測の種類の区別は、AIO目的マップ（無料）ページ本文に基づきます。J-03の実例は、見本（レイクラム自社版v3）の「機会リスト」に記載された「最初の一手」です。</p>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= 04 経営判断の伴走について ================= -->
+<section id="partner">
+  <div class="wrap">
+    <h2><span class="no">04 — JUDGMENT</span>経営判断の伴走について</h2>
+    <p class="sec-lead">最後に、事実だけを短く書きます。</p>
+    <p class="body-t">このカタログの27件のうち、9件は<b>経営判断（◆）</b>です。経営判断は、その会社の経営者自身が決めるもので、現場の作業では完結しません。そして、タスクの形をした悩みは、決める材料がそろい、決める場があることで、初めて前に進みます。</p>
+    <p class="body-t">レイクラムは、顧問先の会社で、この経営判断の材料をそろえ、判断の場に伴走する仕事をしています。目的マップを作ることも、その仕事の一部です。この説明書に方法の全部を書いたのは、地図とカタログがあれば対策は自社の中で回せるからで、伴走の要否は、各社が自社の判断の体制を見て決めることです。</p>
+    <p class="src" style="margin-top:16px;">お問い合わせ：レイクラム合同会社 info@reiclam.com</p>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= 05 チェックリスト ================= -->
+<section id="checklist">
+  <div class="wrap">
+    <h2><span class="no">05 — CHECKLIST</span>対策チェックリスト</h2>
+    <p class="sec-lead">この節は、印刷して使うためのものです。第3章のカタログ全27件と、項目が1対1で対応しています。地図のPDFと一緒に綴じて、対策の会議で1枚ずつ埋めてください。<span style="color:var(--gold);font-weight:700;">◆</span> は経営判断の項目です。その場で埋めるのではなく、決める場を別に持ってください。全項目に印が付いたら、1回転が終わった状態です。</p>
+
+    <div class="check-wrap">
+      <div class="check-head">
+        <span class="t">AIO目的マップ 対策チェックリスト</span>
+        <span class="s">FIG. 02 — FIELD CHECK SHEET</span>
+      </div>
+      <div style="padding:16px 22px 0;font-size:13.5px;color:var(--sub);line-height:2;">
+        対象の会社：<span class="fill" style="min-width:220px;display:inline-block;border-bottom:1px solid var(--hair2);">&nbsp;</span>　地図の生成日：<span class="fill" style="min-width:130px;display:inline-block;border-bottom:1px solid var(--hair2);">&nbsp;</span>　担当：<span class="fill" style="min-width:110px;display:inline-block;border-bottom:1px solid var(--hair2);">&nbsp;</span>
+      </div>
+      <div class="check-group">
+        <div class="g-t">A — 地図を用意する</div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-01</span><span>自社の地図を作り、PDFで保存した（サイトが複数ある場合はサイトごとに作った）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-01</span><span><span class="jm">◆ 経営判断</span>　ベンチマークする相手と、その理由を決めた：<span class="fill">&nbsp;</span></span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-02</span><span>相手の地図を作った（比べる事業のサイト同士を対応させた）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-03</span><span>目的ごとに「答えている／触れているだけ／答えていない」の判定をつけた（両社分）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-04</span><span>差分表を作り、目的を4区分（相手だけ／自分だけ／空白／主戦場）に分けた</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-05</span><span>機会候補と差分の目的を、自社の手持ちで「届く／届かない」に引き直した</span></div>
+      </div>
+      <div class="check-group">
+        <div class="g-t">B — 順番と範囲を決める（全件 ◆ 経営判断）</div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-02</span><span><span class="jm">◆</span>　優先順位を決めた（根拠：差分表と手持ち接続の一覧）。今期の対象は <span class="fill" style="min-width:70px;">&nbsp;</span> 件</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-03</span><span><span class="jm">◆</span>　最初の一手を1つ決め、「誰の、どんな場面の、どんな困りごと」か一文で書いた：<span class="fill">&nbsp;</span></span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-04</span><span><span class="jm">◆</span>　「やらない」と決めた目的を、理由つきで一覧にした</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-05</span><span><span class="jm">◆</span>　届かない目的への投資（商品開発・提携・仕入れ・採用）の要否を判断し、記録した</span></div>
+      </div>
+      <div class="check-group">
+        <div class="g-t">C — 答えを作る</div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-06</span><span>受け皿の設計図を作った（順番は「問い → 答え」、目的1つに受け皿1つ）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-07</span><span>数字に出典と確認日を付けた。出典の無い数字は置いていない</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-08</span><span>ページを公開し、PC幅・スマホ幅の実画面と、シェア時のサムネイル（OGP）を確認した。答えは計算して先に置き、入力・計算を来た人にさせていない</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-09</span><span>「触れているだけ」のページを、正面から答える形に書き直した</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-10</span><span>問いとページの対応表を作り、導線を地図に合わせた</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-06</span><span><span class="jm">◆ 経営判断</span>　価格の総額・解約／返品の条件を、買う前にどこまで開くか決めた</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-07</span><span><span class="jm">◆ 経営判断</span>　「買わなくていい・まだ早い」と書く範囲を決めた</span></div>
+      </div>
+      <div class="check-group">
+        <div class="g-t">D — 測る（量・空白・出現）</div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-11</span><span>対策した目的を、買う人の言葉の質問文に直した（1目的に複数の言い回し）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-12</span><span>再現観測を行った（対策の前に同じ質問を投げ、結果をそのまま記録した）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-13</span><span>観測台帳に「質問文／日付／AIの種類／自社が出たか／出た相手（全件）／紹介文」を記録した（「再現観測」と明記）</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-14</span><span>「未測定」の目的について量の根拠を集め、実測と推定を分けて記録した</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-08</span><span><span class="jm">◆ 経営判断</span>　観測の頻度・対象のAI・担当を決めた</span></div>
+      </div>
+      <div class="check-group">
+        <div class="g-t">E — 回し続ける</div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-15</span><span>公開後に同じ質問を投げ直し、席の動きを確認した。次に直す場所を決めた</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-16</span><span>自社・相手のサイトの変化に合わせて地図を作り直し、差分表を更新した</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-17</span><span>次の対策候補を、材料（区分・手持ち・観測結果）つきで一覧にした</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">T-18</span><span>「想定する買う人」を実際の客（誰が・何のために・どんな場面で買ったか）と照らして検証し、ずれていれば想定を直して地図を作り直し、前後の地図を比べた</span></div>
+        <div class="check-item"><span class="box"></span><span class="tid">J-09</span><span><span class="jm">◆ 経営判断</span>　成果の定義と、続ける／見切りの判断基準を決め、記録した</span></div>
+      </div>
+      <div class="check-foot">このチェックリストは、AIO目的マップ（無料）の説明書の一部です。方法は以上で全部です。現場の作業は、この地図とカタログとリストで、自社の中で回せます。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="f-logo">reiclam<span>.</span></div>
+      <p class="foot-note" style="margin-top:10px;">レイクラム合同会社<br>お問い合わせ：info@reiclam.com</p>
+    </div>
+    <div>
+      <p class="foot-note" style="margin-bottom:16px;">まだ地図を持っていない方は、こちらから。会社のURLを入れるだけで、無料で作れます。自社でも、ベンチマークしたいライバルでも。</p>
+      <a class="btn" href="https://reiclam.com/purpose-map-generator/">AIO目的マップを作る</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

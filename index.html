@@ -237,6 +237,23 @@ v13の変更点（2026-12-10、藤井さんの指摘「ホームページのデ�
   - canonical／OGP／構造化データのURLは本番（https://reiclam.com/purpose-map-generator/）に差し替えた
   - FAQの構造化データは v12 本文のQ&Aから生成し、本文と一致させた
 -->
+<!--
+v15の変更点（2026-12-10、3つの指示の合体版。公開はこの版で1回にまとめる）：
+  1. A3 PDFダウンロード（藤井さん「お客さんはマップ作ったらダウンロードしたいと思う」）：
+     生成結果のボタンから、エンジン側で生成するA3判ポスターPDF
+     （GET /pdf?domain=…、地図そのものを描いた1枚）が落ちるようにした。
+     計測イベント pmg_download_click は従来どおり発火する（v14の内容）
+  2. 順番待ちの見える化（queue_feature の v14 を合体）：/status の実測にもとづく
+     待ち表示と、非同期ジョブ＋/job ポーリングによる順番・推定残り時間の表示。
+     実測が無いときは「計測中」と正直に出し、取れないときは表示自体を出さない
+  3. 説明書への案内：生成結果の画面に「対策の進め方はこちら」を1か所追加。
+     リンク先は purpose_map_guide.html（説明書ラインの完成報告で確定済み）
+  4. 想定する買う人の明示と、想定を変えた再生成（エンジン側の変更と対）：
+     地図の冒頭に「この地図が想定する買う人」（立場・ライフステージ・場面・根拠）を出し、
+     結果画面の候補ボタンから想定を選んで作り直せる（想定は /generate の
+     assumption としてエンジンに渡る）。「想定を磨くと、地図が磨かれます」の一文も
+     想定ブロックとA3 PDFの両方に明記した
+-->
 <style>
 
 :root{
@@ -772,6 +789,7 @@ section{padding-top:26px;}
 </div>
 <p class="input-note">URLが読み取れない場合は、その旨をお知らせして終わります。推測で会社を特定することはしません。</p>
 </form>
+<div id="queueStatus" role="status" style="display:none;margin-top:12px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;font-size:14px;line-height:1.7;"></div>
 <div class="mock-note"><b>実エンジン（MVP）接続版：</b>入力したURLの公開情報を実際に読み、その会社専用の目的マップを自動生成します。目的は公開情報からの<b>推定</b>で、AIへの相談の実測観測は含みません。大きさは「未測定」、空白は「未観測」と正直に表示します。生成には数分かかることがあります。生成サーバーが動いていない環境では生成できません（その場合は見本だけが表示できます）。</div>
 
 <!-- 任意の確認（最大1問）／段1接続点：自動判定結果をここに描画する -->
@@ -799,8 +817,10 @@ section{padding-top:26px;}
     <div id="engineMeta" style="font-size:14px;margin-bottom:14px;"></div>
     <div id="engineBody"></div>
     <div class="dl-row no-print">
-      <button type="button" class="btn" id="engineDownloadBtn">この地図をダウンロード（PDF）</button>
-      <span style="font-size:13.5px;color:var(--sub);">印刷画面からPDFとして保存できます。メールアドレスの登録は要りません。</span>
+      <button type="button" class="btn" id="engineDownloadBtn">この地図をA3 PDFでダウンロード</button>
+      <span style="font-size:13.5px;color:var(--sub);">A3判のポスターPDF（地図そのもの）がダウンロードできます。メールアドレスの登録は要りません。</span>
+      <!-- 説明書への案内（1か所）。リンク先ファイル名は説明書ラインの完成報告で確定する仮置き -->
+      <a class="btn" href="purpose_map_guide.html" target="_blank" rel="noopener">対策の進め方はこちら</a>
     </div>
   </section>
   <div id="engineStatus" role="status" style="display:none;margin-top:16px;border:1px solid var(--line);padding:12px 16px;font-size:14.5px;"></div>
@@ -1221,6 +1241,9 @@ section{padding-top:26px;}
 </script>
 <script>
 /*
+  v14（順番待ちの見える化を追加）：/status で待ち件数と実測にもとづく推定を表示し、
+  生成は非同期ジョブ（async）で受けて /job をポーリングし、自分の順番と推定残り時間を出す。
+  数字が取れないときは表示しないか「計測中」とし、盛った待ち時間は出さない。
   v11（実エンジンMVP接続版）の動作：
   - URL送信 → 生成サーバー（目的マップエンジン）の /generate へ送り、
     その会社の公開情報から自動生成した地図を #engineResults に描画する
@@ -1265,6 +1288,9 @@ section{padding-top:26px;}
   var engineResults = document.getElementById("engineResults");
   var engineBody = document.getElementById("engineBody");
   var engineMeta = document.getElementById("engineMeta");
+  var lastEngineDomain = null;
+  var lastEngineUrl = null;
+  var pendingAssumption = null;
   var submitBtn = form.querySelector("button[type=submit]");
 
   function setStatus(msg, isError){
@@ -1273,21 +1299,141 @@ section{padding-top:26px;}
     statusBox.style.borderColor = isError ? "#b00020" : "var(--line)";
   }
 
+  var queueBox = document.getElementById("queueStatus");
+
+  function fmtDur(sec){
+    if (sec == null) { return null; }
+    sec = Math.max(0, Math.round(sec));
+    if (sec < 60) { return "約" + Math.max(1, sec) + "秒"; }
+    return "約" + Math.round(sec / 60) + "分";
+  }
+
+  /* 順番待ちの見える化：/status の実測にもとづく表示。取れなければ出さない */
+  function refreshQueueStatus(){
+    if (!queueBox) { return; }
+    fetch(apiBase() + "/status", { cache: "no-store" }).then(function(r){
+      return r.ok ? r.json() : null;
+    }).then(function(s){
+      if (!s || !s.ok) { queueBox.style.display = "none"; return; }
+      var busy = (s.waiting || 0) + (s.processing || 0);
+      var txt;
+      if (busy === 0) {
+        txt = "現在、順番待ちはありません。すぐに作成を始められます。";
+      } else {
+        txt = "現在 " + busy + " 件が順番待ち・作成中です。";
+        if (s.estimated_wait_seconds != null) {
+          txt += "いま申し込むと、作成開始まで " + fmtDur(s.estimated_wait_seconds) + " の見込みです。";
+        } else {
+          txt += "所要時間は計測中です。";
+        }
+      }
+      queueBox.textContent = txt;
+      queueBox.style.display = "block";
+    }).catch(function(){ queueBox.style.display = "none"; });
+  }
+  refreshQueueStatus();
+  setInterval(refreshQueueStatus, 20000);
+
+  function renderResult(data){
+    var m = data.map;
+    var name = (m.company && (m.company.name || m.company.domain)) || "（対象）";
+    engineMeta.textContent = "対象：" + name + "／業種は自動判定：" + m.company.industry.label +
+      "／目的は公開情報からの推定（観測ではありません）／生成：" + m.generated_at;
+    engineBody.innerHTML = data.result_html;
+    engineResults.classList.add("open");
+    statusBox.style.display = "none";
+    lastEngineDomain = m.company.domain;
+    Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain });
+    engineResults.scrollIntoView({ behavior: "smooth" });
+  }
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var url = document.getElementById("urlInput").value.trim();
     Analytics.track("pmg_generate_submit", { has_url: url.length > 0, engine: "mvp" });
     if (!url) { setStatus("URLを入力してください。", true); return; }
+    lastEngineUrl = url;
+    var asm = pendingAssumption; pendingAssumption = null;
     submitBtn.disabled = true;
-    setStatus("生成中です。会社のサイトを読み、目的マップを作っています。数分かかることがあります…", false);
-    attempt(false);
-    function attempt(isRetry){
+    setStatus("順番を確認しています…", false);
+    attemptAsync(false);
+
+    function finishWithError(msg){
+      submitBtn.disabled = false;
+      setStatus(msg, true);
+      refreshQueueStatus();
+    }
+
+    /* 非同期ジョブ方式：受理したら /job をポーリングして順番と推定時間を出す */
+    function attemptAsync(isRetry){
+      return fetch(apiBase() + "/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url, llm: true, async: true, assumption: asm || undefined })
+      }).then(function(res){ return res.json(); }).then(function(data){
+        if (data && data.ok && data.job_id) { pollJob(data.job_id, Date.now()); return; }
+        if (data && data.ok && data.map) { /* 旧サーバー等が同期で返した場合 */
+          submitBtn.disabled = false;
+          renderResult(data);
+          refreshQueueStatus();
+          return;
+        }
+        finishWithError("生成できませんでした：" + ((data && data.error) || "理由が返りませんでした") + "。推測で会社を特定することはしないため、ここで終わります。");
+      }).catch(function(err){
+        if (!isRetry) {
+          /* 接続先が変わっている可能性があるため、api.json を取り直して1回だけ再試行する */
+          return discoverBase().then(function(){ return attemptAsync(true); });
+        }
+        if (window.console) { console.warn("[engine]", err); }
+        finishWithError("生成サーバーに接続できませんでした。このページ単体では自動生成はできません（見本は下のリンクから見られます）。");
+      });
+    }
+
+    function pollJob(jobId, startedAt){
+      if (Date.now() - startedAt > 660000) {
+        finishWithError("生成が時間切れになりました。時間をおいてもう一度お試しください。");
+        return;
+      }
+      fetch(apiBase() + "/job/" + jobId, { cache: "no-store" }).then(function(r){
+        if (r.status === 404) { return { notFound: true }; }
+        return r.json();
+      }).then(function(s){
+        if (s && s.notFound) { attemptSync(false); return; } /* 旧サーバーには同期方式で */
+        if (!s || !s.ok) { setTimeout(function(){ pollJob(jobId, startedAt); }, 3000); return; }
+        if (s.state === "done" && s.result) {
+          submitBtn.disabled = false;
+          renderResult(s.result);
+          refreshQueueStatus();
+          return;
+        }
+        if (s.state === "error") {
+          finishWithError("生成できませんでした：" + (s.error || "理由が返りませんでした") + "。推測で会社を特定することはしないため、ここで終わります。");
+          return;
+        }
+        if (s.state === "waiting") {
+          var w = fmtDur(s.estimated_wait_seconds);
+          setStatus("順番待ちです。あと " + s.position + " 件のあとに作成を始めます" +
+            (w ? "（作成開始まで " + w + " の見込み）" : "（所要時間は計測中です）") + "…", false);
+        } else { /* processing */
+          var f = fmtDur(s.estimated_finish_seconds);
+          setStatus("作成中です。会社のサイトを読み、目的マップを作っています" +
+            (f ? "（あと " + f + " の見込み）" : "。数分かかることがあります") + "…", false);
+        }
+        setTimeout(function(){ pollJob(jobId, startedAt); }, 3000);
+      }).catch(function(){
+        setTimeout(function(){ pollJob(jobId, startedAt); }, 3000);
+      });
+    }
+
+    /* 従来の同期方式（フォールバック） */
+    function attemptSync(isRetry){
     var ctrl = new AbortController();
     var timer = setTimeout(function(){ ctrl.abort(); }, 660000);
+    setStatus("生成中です。会社のサイトを読み、目的マップを作っています。数分かかることがあります…", false);
     return fetch(apiBase() + "/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: url, llm: true }),
+      body: JSON.stringify({ url: url, llm: true, assumption: asm || undefined }),
       signal: ctrl.signal
     }).then(function(res){ return res.json(); }).then(function(data){
       clearTimeout(timer);
@@ -1296,20 +1442,12 @@ section{padding-top:26px;}
         setStatus("生成できませんでした：" + (data.error || "理由が返りませんでした") + "。推測で会社を特定することはしないため、ここで終わります。", true);
         return;
       }
-      var m = data.map;
-      var name = (m.company && (m.company.name || m.company.domain)) || url;
-      engineMeta.textContent = "対象：" + name + "／業種は自動判定：" + m.company.industry.label +
-        "／目的は公開情報からの推定（観測ではありません）／生成：" + m.generated_at;
-      engineBody.innerHTML = data.result_html;
-      engineResults.classList.add("open");
-      statusBox.style.display = "none";
-      Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain });
-      engineResults.scrollIntoView({ behavior: "smooth" });
+      renderResult(data);
+      refreshQueueStatus();
     }).catch(function(err){
       clearTimeout(timer);
       if (!isRetry) {
-        // 接続先が変わっている可能性があるため、api.json を取り直して1回だけ再試行する
-        return discoverBase().then(function(){ return attempt(true); });
+        return discoverBase().then(function(){ return attemptSync(true); });
       }
       submitBtn.disabled = false;
       setStatus("生成サーバーに接続できませんでした。このページ単体では自動生成はできません（見本は下のリンクから見られます）。", true);
@@ -1319,8 +1457,23 @@ section{padding-top:26px;}
   });
 
   document.getElementById("engineDownloadBtn").addEventListener("click", function(){
-    Analytics.track("pmg_download_click", { engine: "mvp" });
-    window.print();
+    Analytics.track("pmg_download_click", { engine: "mvp", format: "a3pdf", domain: lastEngineDomain || undefined });
+    if (lastEngineDomain) {
+      // エンジン側で作るA3判ポスターPDF（生成済みマップから作る。再生成はしない）
+      window.location.href = apiBase() + "/pdf?domain=" + encodeURIComponent(lastEngineDomain);
+    } else {
+      window.print();
+    }
+  });
+
+  /* 想定を変えて作り直す（結果HTML内の候補ボタン。想定をエンジンに渡して再生成する） */
+  document.addEventListener("click", function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".assumption-btn") : null;
+    if (!btn || !lastEngineUrl) { return; }
+    pendingAssumption = { role: btn.getAttribute("data-role") || "", scene: btn.getAttribute("data-scene") || "" };
+    Analytics.track("pmg_assumption_regenerate", { engine: "mvp", role: pendingAssumption.role });
+    document.getElementById("urlInput").value = lastEngineUrl;
+    form.requestSubmit();
   });
 
   /* ===== 見本（レイクラム自社版）の従来動作 ===== */
