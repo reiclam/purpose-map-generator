@@ -88,7 +88,7 @@
       "name": "無料ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "無料です。結果は画面でそのまま見られますし、印刷画面からPDFで保存できます。使ったからといって、あとから料金が発生することはありません。"
+        "text": "無料です。結果は画面でそのまま見られますし、結果画面のボタンからA3判のPDFでダウンロードできます。使ったからといって、あとから料金が発生することはありません。"
       }
     },
     {
@@ -160,7 +160,7 @@
       "name": "結果はどうやって受け取りますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "画面に表示された結果を、そのまま読めます。社内で共有したい場合は、ダウンロードボタンから印刷画面を開き、PDFとして保存できます。メールアドレスの登録は要りません。"
+        "text": "画面に表示された結果を、そのまま読めます。社内で共有したい場合は、結果画面のボタンからA3判のポスターPDFをダウンロードできます。メールアドレスの登録は要りません。"
       }
     }
   ]
@@ -822,6 +822,36 @@ section{padding-top:26px;}
       <!-- 説明書への案内（1か所）。リンク先ファイル名は説明書ラインの完成報告で確定する仮置き -->
       <a class="btn" href="purpose_map_guide.html" target="_blank" rel="noopener">対策の進め方はこちら</a>
     </div>
+    <div class="no-print" style="margin-top:22px;border:1px solid var(--line);padding:18px 20px;">
+      <p style="font-weight:700;margin-bottom:6px;">この地図を、AIへの相談に使う</p>
+      <p style="font-size:14px;color:var(--sub);margin-bottom:12px;">ダウンロードしたPDFを、お使いのAI（ChatGPTやCopilotなど）に添付して、下のプロンプトを貼ると、対策タスクの全件と、経営判断が必要な項目が出てきます。ライバルの地図で使えば、その会社の打ち手と経営判断も、同じように見えます。</p>
+      <textarea id="aiPromptText" readonly rows="16" style="width:100%;font-size:13.5px;line-height:1.7;padding:12px;border:1px solid var(--line);border-radius:0;background:transparent;color:inherit;">添付のPDFは、この会社の「AIO目的マップ」です。買う人が買う前にAIへ相談している「目的」を、その会社の公開情報から推定して地図にしたものです。
+
+あなたは経営コンサルタントです。この地図を、この会社の経営の実行計画に翻訳してください。次の順で答えてください。
+
+1. 地図の読み解き
+この地図が想定している買う人は誰か、目的の顔ぶれに何が目立つか、空白と機会候補はどこにあるかを、経営者向けに要約してください。
+
+2. 対策タスクの全件洗い出し
+この地図から発生する対策タスクを、遠慮なく全部リストアップしてください。小さいものも漏らさないでください。
+
+3. タスクの仕分け
+各タスクを「現場の作業で完結するもの」と「経営判断が必要なもの」に分けてください。
+
+4. 経営判断タスクの深掘り
+経営判断が必要なタスクについて、1件ごとに次を具体的に書いてください。
+・何を決めるのか
+・決めるために必要な材料は何か
+・判断を誤った場合、先送りした場合のコスト
+・決めるべき人は誰か
+
+5. 正直な評価
+最後に、社長が自分一人でこの全部をやる場合の現実的な負荷と、最初に手をつけるべき一手を、正直に評価してください。この会社の事業の文脈に即して書いてください。</textarea>
+      <div style="margin-top:10px;">
+        <button type="button" class="btn" id="copyPromptBtn">プロンプトをコピーする</button>
+        <span id="copyPromptMsg" style="font-size:13.5px;color:var(--sub);"></span>
+      </div>
+    </div>
   </section>
   <div id="engineStatus" role="status" style="display:none;margin-top:16px;border:1px solid var(--line);padding:12px 16px;font-size:14.5px;"></div>
 
@@ -1055,7 +1085,7 @@ section{padding-top:26px;}
   <section>
     <h2><span class="no">FAQ</span>よくある質問</h2>
     <div class="faq">
-      <div class="qa"><p class="q"><span>Q</span>無料ですか？</p><p class="a">無料です。結果は画面でそのまま見られますし、印刷画面からPDFで保存できます。使ったからといって、あとから料金が発生することはありません。</p></div>
+      <div class="qa"><p class="q"><span>Q</span>無料ですか？</p><p class="a">無料です。結果は画面でそのまま見られますし、結果画面のボタンからA3判のPDFでダウンロードできます。使ったからといって、あとから料金が発生することはありません。</p></div>
       <div class="qa"><p class="q"><span>Q</span>クレジットカードの登録は要りますか？</p><p class="a">要りません。メールアドレスの登録も要りません。入れるのは会社のURLひとつだけです。自社のものでも、ベンチマークしたい会社のものでも構いません。</p></div>
       <div class="qa"><p class="q"><span>Q</span>会社の内部資料は要りますか？</p><p class="a">要りません。決算書などの内部資料は求めません。入力されたURL先の公開情報と、買う人がAIへする相談の観測だけで地図を作ります。</p></div>
       <div class="qa"><p class="q"><span>Q</span>どんな会社でも作れますか？</p><p class="a">URL先の公開情報が読み取れる会社なら作れます。読み取れない場合は、その旨をお知らせして終わります。推測で会社を特定することはしません。まだ観測していないカテゴリは、観測から作るため時間がかかります。</p></div>
@@ -1064,7 +1094,7 @@ section{padding-top:26px;}
       <div class="qa"><p class="q"><span>Q</span>「未測定」「未観測」とは何ですか？</p><p class="a">「未測定」は、目的は見つかっているのに、大きさを測る根拠がまだ無いものです。「未観測」は、答えの席が空いているかどうかを判定する観測の記録がまだ無いものです。分からないものは、分からないと書きます。測っていない大きさを、市場の大きさで代用して見せることもありません。</p></div>
       <div class="qa"><p class="q"><span>Q</span>「空白」はどうやって判定しますか？</p><p class="a">実際にAIへ質問を投げた観測の記録と、調べた範囲の記録に基づいて判定します。その目的への答えを出す者が記録の中で確認できない場合だけ「空白」とし、根拠が無ければ「未観測」にします。</p></div>
       <div class="qa"><p class="q"><span>Q</span>地図を使えば、成果は保証されますか？</p><p class="a">保証はしません。この地図は、作った時点の観測に基づく参考情報です。AIの回答は時点や条件で変わります。地図は観測を更新するたびに変わります。</p></div>
-      <div class="qa"><p class="q"><span>Q</span>結果はどうやって受け取りますか？</p><p class="a">画面に表示された結果を、そのまま読めます。社内で共有したい場合は、ダウンロードボタンから印刷画面を開き、PDFとして保存できます。メールアドレスの登録は要りません。</p></div>
+      <div class="qa"><p class="q"><span>Q</span>結果はどうやって受け取りますか？</p><p class="a">画面に表示された結果を、そのまま読めます。社内で共有したい場合は、結果画面のボタンからA3判のポスターPDFをダウンロードできます。メールアドレスの登録は要りません。</p></div>
     </div>
     <p class="contact-line" style="margin-top:26px;">お問い合わせは <a href="mailto:info@reiclam.com">info@reiclam.com</a> へお願いします。</p>
   </section>
@@ -1090,7 +1120,7 @@ section{padding-top:26px;}
   <div class="wrap">
     <div class="f-logo">reiclam.</div>
     <p>レイクラム合同会社 ― 買い物研究家／買う人の側に立つ会社<br>
-    AIO目的マップ無料ジェネレーター 試作 v12（実エンジン接続・2026-12-10公開版）／ 見本の内容源：レイクラム AIO目的マップ v3<br>
+    AIO目的マップ無料ジェネレーター 試作 v16（実エンジン接続・2026-12-10公開版）／ 見本の内容源：レイクラム AIO目的マップ v3<br>
     お問い合わせ：info@reiclam.com</p>
   </div>
 </footer>
@@ -1464,6 +1494,16 @@ section{padding-top:26px;}
     } else {
       window.print();
     }
+  });
+
+  var copyBtn = document.getElementById("copyPromptBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var ta = document.getElementById("aiPromptText");
+    var msg = document.getElementById("copyPromptMsg");
+    function done() { if (msg) msg.textContent = "コピーしました。お使いのAIに、PDFと一緒に貼ってください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand("copy"); done(); });
+    } else { ta.select(); document.execCommand("copy"); done(); }
   });
 
   /* 想定を変えて作り直す（結果HTML内の候補ボタン。想定をエンジンに渡して再生成する） */
