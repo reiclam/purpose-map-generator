@@ -191,6 +191,8 @@ border:2px solid var(--line);background:#fff;padding:9px 16px;font-size:15px;fon
 
 /* ---------- results ---------- */
 #results{display:none;}
+#engineResults{display:none;}
+#engineResults.open{display:block;}
 #results.open{display:block;}
 .result-banner{border:2px solid var(--accent);padding:14px 18px;margin-bottom:26px;font-size:15px;}
 .result-banner b{color:var(--accent);}
@@ -518,7 +520,7 @@ section{padding-top:26px;}
 </div>
 <p class="input-note">URLが読み取れない場合は、その旨をお知らせして終わります。推測で会社を特定することはしません。</p>
 </form>
-<div class="mock-note"><b>試作版のお知らせ：</b>いまは実測エンジンが未接続のため、どのURLを入れても、見本（レイクラム自社版）の結果が表示されます。あなたの会社の地図が自動で作られたように見せることはしません。</div>
+<div class="mock-note"><b>実エンジン（MVP）接続版：</b>入力したURLの公開情報を実際に読み、その会社専用の目的マップを自動生成します。目的は公開情報からの<b>推定</b>で、AIへの相談の実測観測は含みません。大きさは「未測定」、空白は「未観測」と正直に表示します。生成には数分かかることがあります。生成サーバーが動いていない環境では生成できません（その場合は見本だけが表示できます）。</div>
 
 <!-- 任意の確認（最大1問）／段1接続点：自動判定結果をここに描画する -->
 <div class="industry" id="industryBox">
@@ -536,6 +538,19 @@ section{padding-top:26px;}
 </div>
 <p style="margin-top:14px;font-size:14px;">まず中身だけ見たい方は、<a href="#results" id="sampleLink">見本の結果をそのまま見る</a>こともできます。</p>
 </section>
+
+  <!-- ============ エンジン結果（MVP） ============ -->
+  <div class="rule"></div>
+  <section id="engineResults" aria-label="結果：AIO目的マップ（自動生成）">
+    <h2><span class="no">RESULT</span>結果：AIO目的マップ（自動生成）</h2>
+    <div id="engineMeta" style="font-size:14px;margin-bottom:14px;"></div>
+    <div id="engineBody"></div>
+    <div class="dl-row no-print">
+      <button type="button" class="btn" id="engineDownloadBtn">この地図をダウンロード（PDF）</button>
+      <span style="font-size:13.5px;color:var(--sub);">印刷画面からPDFとして保存できます。メールアドレスの登録は要りません。</span>
+    </div>
+  </section>
+  <div id="engineStatus" role="status" style="display:none;margin-top:16px;border:1px solid var(--line);padding:12px 16px;font-size:14.5px;"></div>
 
   <!-- ============ 結果（#results 型） ============ -->
   <div class="rule"></div>
@@ -791,7 +806,7 @@ section{padding-top:26px;}
       <li>個別の会社が分かる形のデータを、第三者へ売ったり渡したりすることはしません。</li>
       <li>自社のデータの削除をご希望の場合は、info@reiclam.com へご連絡ください。</li>
       <li>この地図は、作った時点の観測に基づく参考情報です。成果を保証するものではありません。</li>
-      <li>試作版について：いまは実測エンジンが未接続で、表示されるのは見本（レイクラム自社版）の地図です。入力したURLや回答内容そのものを外部へ送信することはありません。なお、利用状況の計測のため、操作の種類（イベント名）と業種などのパラメータをGoogleアナリティクスへ送信しています。送信する情報に、個人を特定する情報は含まれません。</li>
+      <li>エンジン（MVP）について：入力したURLは、地図を作るための生成サーバーへ送信され、サーバーがそのURLの公開情報を読み取ります。生成される目的は公開情報からの推定であり、AIへの相談の実測観測に基づくものではありません。なお、利用状況の計測のため、操作の種類（イベント名）と業種などのパラメータをGoogleアナリティクスへ送信しています。送信する情報に、個人を特定する情報は含まれません。</li>
     </ol>
   </section>
 
@@ -801,26 +816,23 @@ section{padding-top:26px;}
   <div class="wrap">
     <div class="f-logo">reiclam.</div>
     <p>レイクラム合同会社 ― 買い物研究家／買う人の側に立つ会社<br>
-    AIO目的マップ無料ジェネレーター 試作 v10（2026-12-09）／ 内容源：レイクラム AIO目的マップ v3<br>
+    AIO目的マップ無料ジェネレーター 試作 v11（実エンジン接続・2026-12-10公開版）／ 見本の内容源：レイクラム AIO目的マップ v3<br>
     お問い合わせ：info@reiclam.com</p>
   </div>
 </footer>
 
 <script>
 /*
-  試作モックの動作：
-  - URL送信 → 業種確認（任意・最大1問）を開く
-  - 「結果を見る」または見本リンク → 結果セクションを表示する
-  - 実測エンジン接続時は、段1（会社情報の読み取り・業種判定）の
-    結果を #industryBox に描画し、段2〜5の結果で #results を
-    テンプレート生成する（段6）。現時点では見本データを表示する。
+  v11（実エンジンMVP接続版）の動作：
+  - URL送信 → 生成サーバー（目的マップエンジン）の /generate へ送り、
+    その会社の公開情報から自動生成した地図を #engineResults に描画する
+  - 生成サーバーの場所は、?api= クエリ → 同一オリジンの api.json（現在の接続先）→ window.PMG_API_BASE → 予備の固定URL の順で決まる
+  - 接続に失敗した場合は api.json を取り直して1回だけ再試行する（トンネルのURLが変わっても追従できるように）
+  - 生成できない場合は、正直にその旨を表示する。見本を「あなたの結果」に見せかけることはしない
+  - 見本（レイクラム自社版）は、見本リンクから従来どおり表示できる
 */
 (function(){
   "use strict";
-  /* 計測イベント（匿名）。dataLayer への push を、head の橋渡しコードが
-     GA4（レイクラム コーポレートサイト G-BWWVCMZCHZ）へも送信する。
-     送るのはイベント名と業種などのパラメータのみで、入力したURLそのもの
-     など個人を特定する情報は送らない。 */
   var Analytics = {
     track: function(event, params){
       window.dataLayer = window.dataLayer || [];
@@ -831,20 +843,92 @@ section{padding-top:26px;}
     }
   };
 
+  var discoveredBase = null;
+  function discoverBase(){
+    return fetch("api.json", { cache: "no-store" }).then(function(r){
+      return r.ok ? r.json() : null;
+    }).then(function(j){
+      if (j && j.api_base) { discoveredBase = String(j.api_base).replace(/\/$/, ""); }
+      return discoveredBase;
+    }).catch(function(){ return null; });
+  }
+  discoverBase();
+
+  function apiBase(){
+    var q = new URLSearchParams(window.location.search).get("api");
+    if (q) { return q.replace(/\/$/, ""); }
+    if (discoveredBase) { return discoveredBase; }
+    if (window.PMG_API_BASE) { return window.PMG_API_BASE.replace(/\/$/, ""); }
+    return "https://790a224afab34d.app.lhr.life";
+  }
+
   var form = document.getElementById("genForm");
-  var industryBox = document.getElementById("industryBox");
-  var results = document.getElementById("results");
-  var selectedIndustry = null;
+  var statusBox = document.getElementById("engineStatus");
+  var engineResults = document.getElementById("engineResults");
+  var engineBody = document.getElementById("engineBody");
+  var engineMeta = document.getElementById("engineMeta");
+  var submitBtn = form.querySelector("button[type=submit]");
+
+  function setStatus(msg, isError){
+    statusBox.style.display = "block";
+    statusBox.textContent = msg;
+    statusBox.style.borderColor = isError ? "#b00020" : "var(--line)";
+  }
 
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var url = document.getElementById("urlInput").value.trim();
-    /* URLそのものは計測に送らない（入力の有無のみ） */
-    Analytics.track("pmg_generate_submit", { has_url: url.length > 0, mock: true });
-    industryBox.classList.add("open");
-    industryBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    Analytics.track("pmg_generate_submit", { has_url: url.length > 0, engine: "mvp" });
+    if (!url) { setStatus("URLを入力してください。", true); return; }
+    submitBtn.disabled = true;
+    setStatus("生成中です。会社のサイトを読み、目的マップを作っています。数分かかることがあります…", false);
+    attempt(false);
+    function attempt(isRetry){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 660000);
+    return fetch(apiBase() + "/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: url, llm: true }),
+      signal: ctrl.signal
+    }).then(function(res){ return res.json(); }).then(function(data){
+      clearTimeout(timer);
+      submitBtn.disabled = false;
+      if (!data.ok) {
+        setStatus("生成できませんでした：" + (data.error || "理由が返りませんでした") + "。推測で会社を特定することはしないため、ここで終わります。", true);
+        return;
+      }
+      var m = data.map;
+      var name = (m.company && (m.company.name || m.company.domain)) || url;
+      engineMeta.textContent = "対象：" + name + "／業種は自動判定：" + m.company.industry.label +
+        "／目的は公開情報からの推定（観測ではありません）／生成：" + m.generated_at;
+      engineBody.innerHTML = data.result_html;
+      engineResults.classList.add("open");
+      statusBox.style.display = "none";
+      Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain });
+      engineResults.scrollIntoView({ behavior: "smooth" });
+    }).catch(function(err){
+      clearTimeout(timer);
+      if (!isRetry) {
+        // 接続先が変わっている可能性があるため、api.json を取り直して1回だけ再試行する
+        return discoverBase().then(function(){ return attempt(true); });
+      }
+      submitBtn.disabled = false;
+      setStatus("生成サーバーに接続できませんでした。このページ単体では自動生成はできません（見本は下のリンクから見られます）。", true);
+      if (window.console) { console.warn("[engine]", err); }
+    });
+    }
   });
 
+  document.getElementById("engineDownloadBtn").addEventListener("click", function(){
+    Analytics.track("pmg_download_click", { engine: "mvp" });
+    window.print();
+  });
+
+  /* ===== 見本（レイクラム自社版）の従来動作 ===== */
+  var industryBox = document.getElementById("industryBox");
+  var results = document.getElementById("results");
+  var selectedIndustry = null;
   var chips = document.querySelectorAll("#industryChips .chip");
   chips.forEach(function(chip){
     chip.addEventListener("click", function(){
@@ -853,23 +937,21 @@ section{padding-top:26px;}
       selectedIndustry = chip.getAttribute("data-v");
     });
   });
-
-  function showResults(){
+  function showSample(){
     Analytics.track("pmg_industry_confirm", { answered: !!selectedIndustry, value: selectedIndustry || "skipped", mock: true });
     results.classList.add("open");
     Analytics.track("pmg_result_view", { sample: "reiclam_v3", mock: true });
     results.scrollIntoView({ behavior: "smooth" });
   }
-  document.getElementById("showResultBtn").addEventListener("click", showResults);
-  /* デモ・確認用：#results-open で開くと結果を表示した状態で開く */
+  var srb = document.getElementById("showResultBtn");
+  if (srb) { srb.addEventListener("click", showSample); }
   if (window.location.hash === "#results-open") {
     results.classList.add("open");
     Analytics.track("pmg_result_view", { sample: "reiclam_v3", mock: true, via: "hash" });
   }
   document.getElementById("sampleLink").addEventListener("click", function(e){
-    e.preventDefault(); showResults();
+    e.preventDefault(); showSample();
   });
-
   document.getElementById("downloadBtn").addEventListener("click", function(){
     Analytics.track("pmg_download_click", { sample: "reiclam_v3", mock: true });
     window.print();
