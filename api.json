@@ -1,1 +1,4 @@
-{"api_base":"https://4609a24518c631.app.lhr.life","note":"AIO目的マップ生成エンジンの現在の接続先。トンネルの再接続で変わることがあります。","updated_at":"2026-12-13T06:45:00+09:00"}
+{
+  "api_base": "https://466e1d30e01dd6.app.lhr.life",
+  "note": "AIO purpose map generator API endpoint. Updated by Muse when the tunnel URL changes."
+}
