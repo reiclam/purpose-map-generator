@@ -1,1 +1,4 @@
-{"api_base":"https://9b6df2e7595d0f.app.lhr.life","note":"AIO purpose map generator API endpoint. Updated by Muse when the tunnel URL changes."}
+{
+  "api_base": "https://01f814562be285.app.lhr.life",
+  "note": "AIO purpose map generator API endpoint. Updated by Muse when the tunnel URL changes."
+}
