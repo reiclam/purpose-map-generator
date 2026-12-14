@@ -214,14 +214,19 @@ h1 .u{border-bottom:2px solid var(--gold);padding-bottom:3px;}
 .hero-copy p{font-size:clamp(15.5px,2.1vw,17.5px);line-height:2;color:var(--body);margin-top:18px;max-width:600px;}
 .hero-copy .hc-last{font-weight:700;color:var(--ink);}
 .cta-btn{
-display:inline-block;margin-top:30px;background:transparent;color:var(--ink);
-border:1px solid var(--ink);font-weight:700;font-size:16.5px;padding:15px 30px;text-decoration:none;line-height:1.4;white-space:nowrap;
+display:inline-block;margin-top:0;background:var(--gold);color:#000;
+border:1px solid var(--gold);font-weight:700;font-size:16.5px;padding:15px 30px;text-decoration:none;line-height:1.4;white-space:nowrap;cursor:pointer;font-family:var(--sans);
 }
-.cta-btn::after{content:"→";color:var(--gold);margin-left:16px;}
-.cta-btn:hover{background:var(--ink);color:#000;}
+.cta-btn::after{content:"→";color:#000;margin-left:16px;}
+.cta-btn:hover{opacity:.88;}
+.hero-form{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:stretch;}
+.hero-form input{
+flex:1 1 260px;font-size:16.5px;padding:14px 12px;border:1px solid var(--ink);background:rgba(0,0,0,.35);color:var(--ink);font-family:var(--sans);
+}
+.hero-form input::placeholder{color:#8a867c;}
 .cta-note{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7;}
 /* v2で注記は .hero-copy の外に出た。v1で .hero-copy p が効いていた見え方をPCではそのまま維持する */
-.hero-left>.cta-note{font-size:clamp(15.5px,2.1vw,17.5px);line-height:2;color:var(--body);margin-top:18px;max-width:600px;}
+.hero-left>.cta-note{font-size:12.5px;line-height:1.7;color:var(--sub);margin-top:10px;max-width:600px;}
 
 /* スマホ専用の地形図（縦長構図）。PCでは出さない */
 .hero-map-m{display:none;position:relative;}
@@ -270,7 +275,9 @@ h1{order:1;font-size:38px;line-height:1.5;}
 .hero-lead{order:2;}
 .hero-copy .hero-lead{margin-top:14px;font-size:15.5px;line-height:1.95;}
 .hero-map-m{order:3;display:block;margin-top:14px;}
-.cta-btn{order:4;align-self:stretch;text-align:center;margin-top:16px;padding:17px 16px;font-size:17px;}
+.hero-map-m svg{height:150px;}
+.hero-form{order:4;display:flex;flex-direction:column;margin-top:16px;}
+.hero-form .cta-btn{padding:17px 16px;font-size:17px;text-align:center;}
 .cta-note{order:5;}
 .hero-left>.cta-note{font-size:12px;line-height:1.7;color:var(--sub);margin-top:10px;max-width:none;}
 .hero-rest{order:6;margin-top:36px;border-top:1px solid var(--hair);padding-top:8px;}
@@ -361,11 +368,11 @@ flex:1 1 320px;font-size:17px;padding:13px 2px;border:none;border-bottom:1px sol
 }
 .url-row input::placeholder{color:#5d5a52;}
 .btn{
-display:inline-block;background:transparent;color:var(--ink);border:1px solid var(--ink);
+display:inline-block;background:var(--gold);color:#000;border:1px solid var(--gold);
 font-size:16px;font-weight:700;padding:13px 26px;cursor:pointer;text-decoration:none;line-height:1.4;font-family:var(--sans);white-space:nowrap;
 }
-.btn::after{content:"→";color:var(--gold);margin-left:12px;}
-.btn:hover{background:var(--ink);color:#000;}
+.btn::after{content:"→";color:#000;margin-left:12px;}
+.btn:hover{opacity:.88;}
 .input-note{font-size:13px;color:var(--sub);margin-top:14px;}
 .mock-note{margin-top:18px;border-left:2px solid var(--gold);padding:4px 0 4px 14px;font-size:13px;color:var(--body);line-height:1.8;}
 .mock-note b{color:var(--gold);}
@@ -547,16 +554,13 @@ section{padding-top:26px;}
 <span class="hm-label hm-3">決算書が読めない不安</span>
 <span class="hm-fig">FIG. 01 ― 目的の地形図（見本）</span>
 </div>
-<div class="hero-rest">
-<p>「何を買うか」ではなく、<br>「何をしたいか」「何に困っているか」。</p>
-<p>その相談にAIが答えるとき、あなたの会社は選択肢に入っているでしょうか。</p>
-<p>お客様の目的を知らなければ、AIに選ばれるための対策も始まりません。</p>
-<p class="hc-last">まずは、お客様がAIに相談する「目的」を地図にしてみませんか。</p>
 </div>
 </div>
-<a class="cta-btn" href="#input">AIO目的マップを作る</a>
-<p class="cta-note">会社のURLを入力するだけ。自社でも、ベンチマークしたいライバルでも。<br>メールアドレス・クレジットカード登録不要。</p>
-<p class="cta-note">※実エンジン（MVP）接続済みです。入れた会社の専用の地図が自動生成されます。</p>
+<form id="heroForm" class="hero-form">
+<input type="url" id="heroUrl" placeholder="会社のURL（自社でも、ライバルでも）" autocomplete="url" aria-label="会社のURL">
+<button type="submit" class="cta-btn">目的マップを作る（無料）</button>
+</form>
+<p class="cta-note">URLを入れるだけ。メールアドレス・クレジットカード登録は不要です。</p>
 </div>
 
 <!-- 見本（ファーストビュー） -->
@@ -1030,7 +1034,7 @@ section{padding-top:26px;}
   <div class="wrap">
     <div class="f-logo">reiclam.</div>
     <p>レイクラム合同会社 ― 買い物研究家／買う人の側に立つ会社<br>
-    AIO目的マップ無料ジェネレーター 試作 v16（実エンジン接続・2026-12-10公開版）／ 見本の内容源：レイクラム AIO目的マップ v3<br>
+    AIO目的マップ無料ジェネレーター 試作 v17（実エンジン接続・2026-12-15公開版）／ 見本の内容源：レイクラム AIO目的マップ v3<br>
     お問い合わせ：info@reiclam.com</p>
   </div>
 </footer>
@@ -1224,6 +1228,19 @@ section{padding-top:26px;}
   }
 
   var form = document.getElementById("genForm");
+  /* ヒーローの簡易フォーム：URLを本フォームへ渡して、そのまま生成を開始する */
+  var heroForm = document.getElementById("heroForm");
+  if (heroForm) {
+    heroForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var hv = document.getElementById("heroUrl").value.trim();
+      var mainInput = document.getElementById("urlInput");
+      if (!hv) { document.getElementById("heroUrl").focus(); return; }
+      mainInput.value = hv;
+      document.getElementById("input").scrollIntoView({behavior:"smooth"});
+      form.requestSubmit();
+    });
+  }
   var statusBox = document.getElementById("engineStatus");
   var engineResults = document.getElementById("engineResults");
   var engineBody = document.getElementById("engineBody");
