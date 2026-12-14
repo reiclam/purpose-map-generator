@@ -1319,6 +1319,7 @@ section{padding-top:26px;}
   var engineBody = document.getElementById("engineBody");
   var engineMeta = document.getElementById("engineMeta");
   var lastEngineDomain = null;
+  var lastJobId = null; /* 命令02：GA4イベントと生成ログの共通キー job_id */
   var lastEngineUrl = null;
   var pendingAssumption = null;
   var submitBtn = form.querySelector("button[type=submit]");
@@ -1373,7 +1374,8 @@ section{padding-top:26px;}
     engineResults.classList.add("open");
     statusBox.style.display = "none";
     lastEngineDomain = m.company.domain;
-    Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain });
+    if (data.job_id) { lastJobId = data.job_id; }
+    Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain, job_id: lastJobId || undefined });
     engineResults.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -1487,7 +1489,7 @@ section{padding-top:26px;}
   });
 
   document.getElementById("engineDownloadBtn").addEventListener("click", function(){
-    Analytics.track("pmg_download_click", { engine: "mvp", format: "a3pdf", domain: lastEngineDomain || undefined });
+    Analytics.track("pmg_download_click", { engine: "mvp", format: "a3pdf", domain: lastEngineDomain || undefined, job_id: lastJobId || undefined });
     if (lastEngineDomain) {
       // エンジン側で作るA3判ポスターPDF（生成済みマップから作る。再生成はしない）
       window.location.href = apiBase() + "/pdf?domain=" + encodeURIComponent(lastEngineDomain);
