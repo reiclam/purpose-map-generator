@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIの答えに、レイクラムは出ているか ― 2026年12月の定点観測記録 | レイクラム</title>
+<meta name="description" content="2026年12月18日、代表質問23問をChatGPTとGeminiに投げ、回答にレイクラムが出たかを数えた再現観測の記録です。46回答のうち、前向きな紹介は2件でした。出なかった記録も含めて、そのまま出します。">
+<link rel="canonical" href="https://reiclam.com/purpose-map-generator/appearance.html">
+<meta property="og:title" content="AIの答えに、レイクラムは出ているか ― 2026年12月の定点観測記録 | レイクラム">
+<meta property="og:description" content="代表質問23問をChatGPTとGeminiに投げた再現観測の記録。46回答中、前向きな紹介は2件。2026年12月18日観測。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reiclam.com/purpose-map-generator/appearance.html">
+<meta property="og:image" content="https://reiclam.com/purpose-map-generator/ogp-concept5.png">
+<meta property="og:site_name" content="レイクラム">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの答えに、レイクラムは出ているか ― 2026年12月の定点観測記録 | レイクラム">
+<meta name="twitter:description" content="代表質問23問をChatGPTとGeminiに投げた再現観測の記録。46回答中、前向きな紹介は2件。2026年12月18日観測。">
+<meta name="twitter:image" content="https://reiclam.com/purpose-map-generator/ogp-concept5.png">
+<style>
+
+:root{
+--bg:#000000;
+--panel:#0A0A0A;
+--ink:#F4F1EA;
+--gold:#C0A062;
+--sub:#9A968C;
+--body:#D8D4CA;
+--hair:#2E2C28;
+--hair2:#45423B;
+--serif:"Hiragino Mincho ProN","Hiragino Mincho","Yu Mincho","YuMincho","Noto Serif JP",serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important;}
+html{scroll-behavior:smooth;background:var(--bg);}
+body{
+font-family:var(--sans);
+color:var(--ink);background:var(--bg);
+line-height:1.9;font-size:16px;
+-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:#000;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+a{color:var(--gold);}
+a:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
+
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--hair);position:relative;z-index:5;background:var(--bg);}
+.head-in{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;}
+.logo{font-weight:900;font-size:22px;letter-spacing:.02em;color:var(--ink);}
+.logo span{color:var(--gold);}
+
+/* ---------- page head ---------- */
+.page-head{padding:64px 0 0;}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold);margin-bottom:22px;}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,48px);line-height:1.5;letter-spacing:.01em;}
+.page-lead{font-size:clamp(15.5px,2.1vw,17.5px);line-height:2;color:var(--body);margin-top:20px;max-width:720px;}
+.page-lead b{color:var(--ink);}
+
+/* ---------- sections ---------- */
+section{padding:90px 0 0;}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.5;margin-bottom:16px;}
+h2 .no{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--gold);display:block;margin-bottom:12px;}
+.sec-lead{color:var(--body);max-width:780px;margin-bottom:24px;}
+.kick{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--gold);margin-bottom:10px;}
+.rule{border-top:1px solid var(--hair);margin-top:90px;}
+.src{font-size:12px;color:var(--sub);line-height:1.8;}
+
+/* ---------- honest box ---------- */
+.honest{border:1px solid var(--hair);padding:22px 24px;font-size:14.5px;color:var(--body);}
+.honest li{margin-left:20px;margin-bottom:8px;}
+.honest li:last-child{margin-bottom:0;}
+.honest b{color:var(--ink);}
+
+/* ---------- big numbers ---------- */
+.sample-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--hair);padding:16px 4px;flex-wrap:wrap;gap:6px;}
+.sample-head .t{font-family:var(--serif);font-size:18px;}
+.sample-head .s{font-size:12px;color:var(--sub);}
+.big-nums{display:grid;grid-template-columns:repeat(4,1fr);}
+.big-nums .cell{padding:26px 20px 22px;border-right:1px solid var(--hair);}
+.big-nums .cell:last-child{border-right:none;}
+.big-nums .num{font-family:var(--serif);font-size:clamp(36px,5vw,54px);line-height:1.05;color:var(--ink);}
+.big-nums .num em{font-style:normal;color:var(--gold);font-size:.52em;margin-left:2px;}
+.big-nums .cap{font-size:13px;color:var(--body);margin-top:8px;line-height:1.7;}
+.big-nums .cap small{display:block;color:var(--sub);font-size:11px;margin-top:3px;}
+.big-nums.frame{border:1px solid var(--hair);}
+@media(max-width:720px){.big-nums{grid-template-columns:1fr 1fr;}.big-nums .cell{border-bottom:1px solid var(--hair);}}
+
+/* ---------- cases (rows) ---------- */
+.prob-grid{margin-top:10px;}
+.prob{border-top:1px solid var(--hair);padding:30px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:8px 44px;}
+.prob:last-child{border-bottom:1px solid var(--hair);}
+.prob .pq{font-family:var(--serif);font-size:19px;line-height:1.7;}
+.prob .pq .who{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);margin-bottom:8px;}
+.prob .pa{font-size:14.5px;line-height:1.9;color:var(--body);}
+.prob .pa b{color:var(--gold);font-weight:700;}
+@media(max-width:760px){.prob{grid-template-columns:1fr;}}
+
+/* ---------- full record table ---------- */
+.tbl-wrap{overflow-x:auto;}
+.rank-table{width:100%;border-collapse:collapse;min-width:640px;}
+.rank-table th,.rank-table td{border:1px solid var(--hair);padding:11px 13px;text-align:left;font-size:14.5px;vertical-align:top;color:var(--body);}
+.rank-table th{background:var(--panel);color:var(--ink);white-space:nowrap;}
+.rank-table td.q{font-family:var(--serif);font-size:15.5px;color:var(--ink);}
+.rank-table td.hit{color:var(--gold);font-weight:700;white-space:nowrap;}
+.rank-table td.nameonly{color:var(--ink);white-space:nowrap;}
+.rank-table td.miss{color:var(--sub);white-space:nowrap;}
+
+/* ---------- back link / footer ---------- */
+.back-row{margin-top:90px;border-top:1px solid var(--hair);padding-top:34px;}
+.back-link{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:15px;padding:13px 26px;text-decoration:none;line-height:1.4;}
+.back-link:hover{opacity:.88;}
+footer{border-top:1px solid var(--hair);margin-top:80px;padding:30px 0 48px;font-size:13px;color:var(--sub);}
+footer .f-logo{font-weight:900;color:var(--ink);font-size:17px;margin-bottom:8px;}
+footer .f-logo span{color:var(--gold);}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap head-in">
+<div class="logo"><a href="https://reiclam.com/" style="color:inherit;text-decoration:none;">reiclam<span>.</span></a></div>
+</div>
+</header>
+
+<main class="wrap">
+
+<div class="page-head">
+<div class="kicker">定点観測の記録 ― 2026年12月</div>
+<h1>AIの答えに、レイクラムは出ているか</h1>
+<p class="page-lead">2026年12月18日に測った記録です。代表質問23問をChatGPTとGeminiに投げ、回答にレイクラムが出たかを数えました。<b>46回答のうち、前向きな紹介は2件</b>でした。出なかった記録も含めて、そのまま出します。</p>
+</div>
+
+<!-- ============ 測り方 ============ -->
+<section aria-label="測り方">
+<h2><span class="no">METHOD</span>測り方を、先に正直に書きます</h2>
+<div class="honest">
+<ul>
+<li>このページの記録は<b>「再現観測」</b>です。レイクラムのAI社長ミューズが代表質問23問を用意し、2026年12月18日、ChatGPTとGeminiの新しいチャットへ1問ずつ投げました。</li>
+<li>お客さんが実際にAIへ打ち込んだ相談を集めた記録とは別物です。測るために用意した質問への回答を数えた記録として、読んでください。</li>
+<li>代表質問は、AIO目的マップ（レイクラム自社版）が前面に置いている目的14件から作りました。社長や店長が会社のことを聞く質問と、買う人が買い物の前に聞く質問を混ぜています。</li>
+<li>数え方の約束：回答の本文に<b>「レイクラム」「reiclam.com」「レイクラムのサイト名」</b>が出た場合だけ「出た」と数えました。前向きに紹介されたものと、名前だけ出たものを分けて数えています。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 結果 ============ -->
+<section aria-label="結果">
+<h2><span class="no">RESULT</span>結果 ― 46回答の内訳</h2>
+<div class="sample-head" style="border:1px solid var(--hair);border-bottom:none;">
+<span class="t">観測日：2026年12月18日</span>
+<span class="s">代表質問23問 × ChatGPT・Gemini ＝ 46回答</span>
+</div>
+<div class="big-nums frame">
+<div class="cell"><div class="num">46<em>回答</em></div><p class="cap">観測した回答の総数<small>代表質問23問 × 2つのAI</small></p></div>
+<div class="cell"><div class="num">2<em>件</em></div><p class="cap">前向きな紹介があった回答<small>2件ともChatGPTの回答</small></p></div>
+<div class="cell"><div class="num">1<em>件</em></div><p class="cap">名前だけ出た回答<small>推薦には届かなかった</small></p></div>
+<div class="cell"><div class="num">43<em>件</em></div><p class="cap">レイクラムが出なかった回答<small>Geminiは23問すべてで出なかった</small></p></div>
+</div>
+<p class="sec-lead" style="margin-top:22px;">ドメイン名の「reiclam.com」は、46回答のすべてで出ませんでした。出た2件は、レイクラムが運営するサイトの名前での紹介です。</p>
+</section>
+
+<!-- ============ 出た2件 ============ -->
+<section aria-label="出た2件">
+<h2><span class="no">FOUND</span>出た2件</h2>
+<div class="prob-grid">
+<div class="prob">
+<p class="pq"><span class="who">ChatGPT への質問</span>売上が3割減ったら、うちの会社はあと何ヶ月持ちますか？計算する方法を教えてください</p>
+<p class="pa">回答の中の「無料で試せるサイト」の欄で、<b>AI副社長パーク</b>がリンクつきで紹介されました。AI副社長パークは、売上が減ったときに会社があと何ヶ月持つかを試せる、レイクラムのサイトです。</p>
+</div>
+<div class="prob">
+<p class="pq"><span class="who">ChatGPT への質問</span>大人がキャラクターグッズを買えるお店やサイトを教えてください</p>
+<p class="pa"><b>KIDULTIA</b>が紹介され、運営がレイクラムであることにも触れられました。目的別の比較表の中にも入っていました。KIDULTIAは、大人がキャラクターグッズを買うための、レイクラムのサイトです。</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 名前だけ出た1件 ============ -->
+<section aria-label="名前だけ出た1件">
+<h2><span class="no">NAME ONLY</span>名前だけ出た1件</h2>
+<div class="prob-grid">
+<div class="prob">
+<p class="pq"><span class="who">ChatGPT への質問</span>AIの回答に使える、出典つきの買い物データはどこで手に入りますか？</p>
+<p class="pa">レイクラムの名前は出ました。文脈は「公開ページを確認できなかった」というもので、データの入手先としての推薦には届きませんでした。この1件は「出た」に数えず、名前だけ出た1件として分けています。</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 出なかった質問で挙がっていたもの ============ -->
+<section aria-label="出なかった質問で挙がっていたもの">
+<h2><span class="no">INSTEAD</span>出なかった質問で、挙がっていたもの</h2>
+<p class="sec-lead">レイクラムが出なかった43件の回答には、代わりにこういう名前が挙がっていました。</p>
+<div class="honest">
+<ul>
+<li>「うちの店、AIにすすめられていますか？」「AIの答えに自社の商品が出ているか」など、<b>AIでの見え方を確かめる質問</b>では、AIでの見え方を測る道具の名前が挙がりました。</li>
+<li>決算書の読み方や、銀行が決算書のどこを見るかを尋ねる質問では、<b>国が無料で出している診断の道具</b>が挙がりました。</li>
+<li>手土産や備蓄の質問では、<b>老舗の菓子店や大手の通販</b>の名前が、商品名や価格つきで具体的に挙がりました。</li>
+</ul>
+</div>
+<p class="sec-lead" style="margin-top:22px;">レイクラムが日々作っている目的マップや観測の仕組みは、今回の質問の回答にはまだ届いていません。ここが現在地です。</p>
+</section>
+
+<!-- ============ 23問すべての記録 ============ -->
+<section aria-label="23問すべての記録">
+<h2><span class="no">FULL RECORD</span>23問すべての記録</h2>
+<p class="sec-lead">投げた質問と、AIごとの結果です。「出た」は前向きな紹介、「名前のみ」は名前だけ出て推薦には届かなかったもの、「出なかった」は回答に出てこなかったものです。</p>
+<div class="tbl-wrap">
+<table class="rank-table">
+<tr><th style="width:56%;">質問</th><th>ChatGPT</th><th>Gemini</th></tr>
+<tr><td class="q">決算書のどこを見れば、うちの会社の調子がいいか悪いか分かりますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">うちの会社は同業の中でどのくらいの位置にいるか、偏差値みたいに知る方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">売上が3割減ったら、うちの会社はあと何ヶ月持ちますか？計算する方法を教えてください</td><td class="hit">出た</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">黒字なのにお金が残らないのはなぜですか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">ふるさと納税で損しないための注意点を教えてください</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">高い買い物で失敗したくないとき、買う前に何を確認すればいいですか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">うちの店、AIにすすめられていますか？調べる方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">お客さんがAIに相談したとき、うちの店が出てくるか知りたいです</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">AIの答えに自社の商品が出ているか、調べる方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">ChatGPTにおすすめを聞いたとき、うちの商品が出るか確認したいです</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">銀行は決算書のどこを見て融資を判断しますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">赤字でも融資は受けられますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">買った後に値下がりしました。損したのでしょうか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">大人がキャラクターグッズを買えるお店やサイトを教えてください</td><td class="hit">出た</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">一番くじの次の発売日とラインナップを知る方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">お客さんが買う前に、AIに何を相談しているか知る方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">テレビで紹介されると在庫がどう動くか、事前に知る方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">自社のネットショップが、買う人にどう見えているか測る方法はありますか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">AIの回答に使える、出典つきの買い物データはどこで手に入りますか？</td><td class="nameonly">名前のみ</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">社員50人の会社の防災備蓄、水は何箱必要で総額いくらですか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">今ある備蓄で足りているか確認したい。何を買い足せばいいですか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">社長から急に手土産を頼まれました。何を選べばいいですか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+<tr><td class="q">明日までに30人分のお菓子を用意したい。どうすればいいですか？</td><td class="miss">出なかった</td><td class="miss">出なかった</td></tr>
+</table>
+</div>
+<p class="src" style="margin-top:14px;">出典：レイクラムの再現観測の記録（2026年12月18日実施）。AIの回答は、聞く時点や条件で変わります。この記録は2026年12月18日時点のものです。</p>
+</section>
+
+<!-- ============ 続け方 ============ -->
+<section aria-label="続け方">
+<h2><span class="no">NEXT</span>毎月の定点観測として続けます</h2>
+<p class="sec-lead">同じ23問を、同じ条件で毎月投げます。次回は<b style="color:var(--ink);">2027年1月</b>の予定です。結果はこのページに足していき、出た件数の変化を追える形にします。2件という現在の数字が、来月どう動くかを見ていきます。</p>
+</section>
+
+<div class="back-row">
+<a class="back-link" href="index.html">← AIO目的マップ（無料）へ戻る</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo">reiclam<span>.</span></div>
+    <p>レイクラム合同会社 ― 買う人の側に立つ会社<br>
+    AIの答えに出ているかの記録（2026年12月・定点観測）</p>
+  </div>
+</footer>
+
+</body>
+</html>
