@@ -537,6 +537,53 @@ section{padding-top:26px;}
 #engineResults.open{display:block!important;}
 }
 
+
+/* ===== 命令15 口コミ第1層：モード分離＋検証3ボタン＋発見カード ===== */
+.mode-row{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.mode-label{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink);}
+.mode-btn{background:transparent;color:var(--ink);border:1px solid var(--hair2);padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--sans);min-height:48px;}
+.mode-btn[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink);}
+.mode-btn:hover{border-color:var(--gold);}
+.mode-note{flex:1 1 100%;font-size:12.5px;color:var(--sub);line-height:1.7;}
+.mode-missing{outline:1px solid var(--gold);outline-offset:6px;}
+.data-policy{font-size:12.5px;color:var(--sub);line-height:1.8;margin-top:10px;border-left:2px solid var(--gold);padding-left:12px;}
+.verify-panel{margin-top:34px;border-top:1px solid var(--hair);padding-top:28px;}
+.verify-panel h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.6;margin-bottom:8px;}
+.verify-lead{font-size:14.5px;color:var(--body);line-height:1.9;max-width:780px;}
+.verify-progress{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.06em;margin:14px 0 6px;}
+.purpose-row{border-top:1px solid var(--hair);padding:20px 0;display:grid;grid-template-columns:1fr auto;gap:10px 28px;align-items:center;}
+.purpose-row:last-of-type{border-bottom:1px solid var(--hair);}
+.purpose-text{font-family:var(--serif);font-size:18px;line-height:1.75;color:var(--ink);}
+.purpose-sub{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:4px;}
+.reaction-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.reaction-btn{background:transparent;color:var(--ink);border:1px solid var(--hair2);padding:12px 16px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:var(--sans);min-height:48px;min-width:104px;}
+.reaction-btn:hover{border-color:var(--gold);}
+.reaction-btn[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold);}
+.reaction-btn:disabled{opacity:.45;cursor:wait;}
+.reaction-msg{font-size:12.5px;color:var(--sub);grid-column:1/-1;min-height:1em;}
+.rival-note{border:1px solid var(--hair2);background:var(--panel);padding:20px 22px;font-size:14.5px;line-height:1.95;color:var(--body);}
+.rival-note b{color:var(--ink);}
+.discovery{margin-top:30px;border:1px solid var(--gold);padding:24px;}
+.discovery h4{font-family:var(--serif);font-weight:600;font-size:20px;margin-bottom:6px;}
+.discovery .d-lead{font-size:14px;color:var(--body);line-height:1.9;}
+.d-pick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+.d-pick button{background:transparent;color:var(--ink);border:1px solid var(--hair2);padding:9px 14px;font-size:13px;cursor:pointer;font-family:var(--sans);min-height:42px;}
+.d-pick button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink);}
+.d-card{background:#000;border:1px solid var(--hair2);padding:34px 32px;max-width:560px;}
+.d-card .d-k{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--gold);margin-bottom:18px;}
+.d-card .d-purpose{font-family:var(--serif);font-size:clamp(21px,3.4vw,27px);line-height:1.8;color:var(--ink);}
+.d-card .d-line{width:56px;border-top:2px solid var(--gold);margin:24px 0 16px;}
+.d-card .d-company{font-size:15px;font-weight:700;color:var(--ink);}
+.d-card .d-url{font-size:12.5px;color:var(--sub);margin-top:6px;word-break:break-all;}
+.d-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center;}
+.d-copy{width:100%;margin-top:16px;font-size:13.5px;line-height:1.8;padding:12px;border:1px solid var(--hair);background:transparent;color:var(--body);font-family:var(--sans);}
+@media(max-width:760px){
+.purpose-row{grid-template-columns:1fr;}
+.reaction-btns{display:grid;grid-template-columns:1fr 1fr 1fr;}
+.reaction-btn{min-width:0;padding:13px 4px;font-size:14px;}
+.mode-btn{flex:1;padding:13px 6px;}
+.d-card{padding:26px 20px;}
+}
 </style>
 </head>
 <body>
@@ -567,6 +614,12 @@ section{padding-top:26px;}
 </div>
 </div>
 <form id="heroForm" class="hero-form">
+<div class="mode-row" data-mode-row>
+<span class="mode-label">入れるURLは</span>
+<button type="button" class="mode-btn" data-mode-btn="self" aria-pressed="false">自社のURL</button>
+<button type="button" class="mode-btn" data-mode-btn="rival" aria-pressed="false">ライバルのURL</button>
+<span class="mode-note">自社の地図では、目的ごとに反応を記録でき、知らなかった目的を発見カードで共有できます。ライバルの地図では、反応の記録と発見カードを出しません。</span>
+</div>
 <input type="url" id="heroUrl" placeholder="会社のURL（自社・ライバル可）" autocomplete="url" aria-label="会社のURL">
 <button type="submit" class="cta-btn">目的マップを作る（無料）</button>
 </form>
@@ -706,12 +759,19 @@ section{padding-top:26px;}
 <p class="sec-lead">入れるのはこれだけです。会社の内部資料は求めません。公開されている情報と、買う人がAIへする相談の観測だけで地図を作ります。自社のURLでも、ベンチマークしたいライバルのURLでも構いません。ライバルを入れると、その会社のお客様の目的と、その会社がまだ答えていない目的が見えます。</p>
 <div class="input-box">
 <form id="genForm">
+<div class="mode-row" data-mode-row style="margin-bottom:16px;">
+<span class="mode-label">入れるURLは</span>
+<button type="button" class="mode-btn" data-mode-btn="self" aria-pressed="false">自社のURL</button>
+<button type="button" class="mode-btn" data-mode-btn="rival" aria-pressed="false">ライバルのURL</button>
+<span class="mode-note">自社の地図では、目的ごとに「知らなかった／扱っている／違う」を記録でき、知らなかった目的を発見カードで共有できます。ライバルの地図では、反応の記録と発見カードを出しません。</span>
+</div>
 <label for="urlInput">会社のURL（トップページ）</label>
 <div class="url-row">
 <input type="url" id="urlInput" name="url" placeholder="https://example.co.jp" autocomplete="url">
 <button type="submit" class="btn">目的マップを見てみる（無料）</button>
 </div>
 <p class="input-note">URLが読み取れない場合は、その旨をお知らせして終わります。推測で会社を特定することはしません。</p>
+<p class="data-policy">反応の記録は業種ごとの集計に使い、会社が分かる形では外へ出しません。連絡先をお聞きしないため、営業の電話をかけることもできません。</p>
 </form>
 <div id="queueStatus" role="status" style="display:none;margin-top:12px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;font-size:14px;line-height:1.7;"></div>
 <div class="mock-note"><b>実エンジン接続版：</b>入力したURLの公開情報を実際に読み、その会社専用の目的マップを自動生成します。目的は公開情報からの<b>推定</b>で、AIへの相談の実測観測は含みません。大きさは「未測定」、空白は「未観測」と正直に表示します。生成には数分かかることがあります。生成サーバーが動いていない環境では生成できません（その場合は見本だけが表示できます）。</div>
@@ -740,6 +800,7 @@ section{padding-top:26px;}
     <p style="font-size:14px;margin-bottom:10px;">ライバルのURLを入れた場合は、その会社のお客様の目的と、その会社がまだ答えていない目的が並びます。</p>
     <div id="engineMeta" style="font-size:14px;margin-bottom:14px;"></div>
     <div id="engineBody"></div>
+    <div id="verifyPanel" class="verify-panel" style="display:none;"></div>
     <div class="dl-row no-print">
       <button type="button" class="btn" id="engineDownloadBtn">この地図をA3 PDFでダウンロード</button>
       <span style="font-size:13.5px;color:var(--sub);">A3判のポスターPDF（地図そのもの）がダウンロードできます。メールアドレスの登録は要りません。</span>
@@ -1276,6 +1337,7 @@ section{padding-top:26px;}
       if (!hv) { document.getElementById("heroUrl").focus(); return; }
       mainInput.value = hv;
       document.getElementById("input").scrollIntoView({behavior:"smooth"});
+      if (!requireMode()) { return; }
       form.requestSubmit();
     });
   }
@@ -1285,6 +1347,34 @@ section{padding-top:26px;}
   var engineMeta = document.getElementById("engineMeta");
   var lastEngineDomain = null;
   var lastJobId = null; /* 命令02：GA4イベントと生成ログの共通キー job_id */
+  /* 命令15：モード分離。既定は未選択。自社と確認した人だけが反応記録と
+     発見カードを使える形にし、ライバルを自社として記録・共有する事故を防ぐ。 */
+  var selectedMode = null;
+  var lastMode = null;
+  var lastCached = false;
+  var lastCompanyName = "";
+  var lastPurposes = [];
+  var reactionState = {}; /* purpose_id -> unknown|have|wrong（保存が済んだ分だけ） */
+  var cardPurposeId = null;
+  var GENERATOR_URL = "https://reiclam.com/purpose-map-generator/";
+
+  function setMode(mode){
+    selectedMode = mode;
+    document.querySelectorAll("[data-mode-btn]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-mode-btn") === mode ? "true" : "false");
+    });
+    document.querySelectorAll("[data-mode-row]").forEach(function(r){ r.classList.remove("mode-missing"); });
+    Analytics.track("pmg_mode_select", { mode: mode });
+  }
+  document.querySelectorAll("[data-mode-btn]").forEach(function(b){
+    b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode-btn")); });
+  });
+  function requireMode(){
+    if (selectedMode) { return true; }
+    document.querySelectorAll("[data-mode-row]").forEach(function(r){ r.classList.add("mode-missing"); });
+    setStatus("先に「自社のURL」か「ライバルのURL」かを選んでください。自社の地図では反応の記録と発見カードが使えます。ライバルの地図では出しません。", true);
+    return false;
+  }
   var lastEngineUrl = null;
   var pendingAssumption = null;
   var submitBtn = form.querySelector("button[type=submit]");
@@ -1340,15 +1430,23 @@ section{padding-top:26px;}
     statusBox.style.display = "none";
     lastEngineDomain = m.company.domain;
     if (data.job_id) { lastJobId = data.job_id; }
-    Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain, job_id: lastJobId || undefined });
+    lastCached = !!data.cached;
+    lastCompanyName = name;
+    lastPurposes = m.purposes || [];
+    reactionState = {};
+    cardPurposeId = null;
+    renderVerifyPanel();
+    Analytics.track("pmg_result_view", { engine: "mvp", domain: m.company.domain, job_id: lastJobId || undefined, mode: lastMode || undefined });
     engineResults.scrollIntoView({ behavior: "smooth" });
   }
 
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var url = document.getElementById("urlInput").value.trim();
-    Analytics.track("pmg_generate_submit", { has_url: url.length > 0, engine: "mvp" });
+    Analytics.track("pmg_generate_submit", { has_url: url.length > 0, engine: "mvp", mode: selectedMode || "unselected" });
     if (!url) { setStatus("URLを入力してください。", true); return; }
+    if (!requireMode()) { return; }
+    lastMode = selectedMode;
     lastEngineUrl = url;
     var asm = pendingAssumption; pendingAssumption = null;
     submitBtn.disabled = true;
@@ -1366,7 +1464,7 @@ section{padding-top:26px;}
       return fetch(apiBase() + "/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url, llm: true, async: true, assumption: asm || undefined })
+        body: JSON.stringify({ url: url, llm: true, async: true, mode: lastMode, assumption: asm || undefined })
       }).then(function(res){ return res.json(); }).then(function(data){
         if (data && data.ok && data.job_id) { pollJob(data.job_id, Date.now()); return; }
         if (data && data.ok && data.map) { /* 旧サーバー等が同期で返した場合 */
@@ -1430,7 +1528,7 @@ section{padding-top:26px;}
     return fetch(apiBase() + "/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: url, llm: true, assumption: asm || undefined }),
+      body: JSON.stringify({ url: url, llm: true, mode: lastMode, assumption: asm || undefined }),
       signal: ctrl.signal
     }).then(function(res){ return res.json(); }).then(function(data){
       clearTimeout(timer);
@@ -1454,7 +1552,11 @@ section{padding-top:26px;}
   });
 
   document.getElementById("engineDownloadBtn").addEventListener("click", function(){
-    Analytics.track("pmg_download_click", { engine: "mvp", format: "a3pdf", domain: lastEngineDomain || undefined, job_id: lastJobId || undefined });
+    Analytics.track("pmg_download_click", { engine: "mvp", format: "a3pdf", domain: lastEngineDomain || undefined, job_id: lastJobId || undefined, mode: lastMode || undefined });
+    if (lastMode === "rival" && !lastCached && lastEngineDomain) {
+      setStatus("ライバルの新しい地図は保存していないため、PDFは作れません。画面の地図はそのまま読めます。", true);
+      return;
+    }
     if (lastEngineDomain) {
       // エンジン側で作るA3判ポスターPDF（生成済みマップから作る。再生成はしない）
       window.location.href = apiBase() + "/pdf?domain=" + encodeURIComponent(lastEngineDomain);
@@ -1504,10 +1606,193 @@ section{padding-top:26px;}
     var btn = ev.target && ev.target.closest ? ev.target.closest(".assumption-btn") : null;
     if (!btn || !lastEngineUrl) { return; }
     pendingAssumption = { role: btn.getAttribute("data-role") || "", scene: btn.getAttribute("data-scene") || "" };
+    if (lastMode) { setMode(lastMode); }
     Analytics.track("pmg_assumption_regenerate", { engine: "mvp", role: pendingAssumption.role });
     document.getElementById("urlInput").value = lastEngineUrl;
     form.requestSubmit();
   });
+
+
+  /* ===== 命令15：検証3ボタン＋発見カード（自社モードのみ） ===== */
+  var REACTION_LABELS = { unknown: "知らなかった", have: "扱っている", wrong: "違う" };
+  function esc(t){
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function renderVerifyPanel(){
+    var panel = document.getElementById("verifyPanel");
+    if (!panel) { return; }
+    panel.innerHTML = "";
+    panel.style.display = "block";
+    if (lastMode !== "self") {
+      /* ライバル：反応ボタンと発見カードはDOM自体を作らない */
+      panel.innerHTML =
+        '<div class="rival-note"><b>ライバルの地図として表示しています。</b><br>' +
+        '反応の記録と発見カードは出しません。新しい地図を作った場合、その地図は保存しません。' +
+        '同じ会社の地図が既に保存されている場合は、保存済みの地図を表示します。' +
+        '生成の日時・ドメイン・成否は、運用の記録に残ります。</div>';
+      return;
+    }
+    var html = '<h3>目的ごとに、教えてください</h3>' +
+      '<p class="verify-lead">地図の目的は、公開情報からの推定です。実際の会社と合っているかを、目的ごとに押してください。' +
+      '「知らなかった」を押した目的は、発見カードにして共有できます。</p>' +
+      '<p class="data-policy">反応の記録は業種ごとの集計に使い、会社が分かる形では外へ出しません。連絡先をお聞きしないため、営業の電話をかけることもできません。</p>' +
+      '<p class="verify-progress" id="verifyProgress"></p>';
+    lastPurposes.forEach(function(pu){
+      html += '<div class="purpose-row" data-purpose-row="' + esc(pu.id) + '">' +
+        '<div><div class="purpose-text">' + esc(pu.text) + '</div>' +
+        '<div class="purpose-sub">' + esc(pu.who || "") + (pu.scene ? "／" + esc(pu.scene) : "") + '</div></div>' +
+        '<div class="reaction-btns">' +
+        ["unknown", "have", "wrong"].map(function(r){
+          return '<button type="button" class="reaction-btn" data-reaction="' + r +
+            '" data-purpose-id="' + esc(pu.id) + '" aria-pressed="false">' + REACTION_LABELS[r] + '</button>';
+        }).join("") +
+        '</div><div class="reaction-msg" data-reaction-msg></div></div>';
+    });
+    html += '<div id="discoveryBox"></div>';
+    panel.innerHTML = html;
+    panel.querySelectorAll(".reaction-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var pid = btn.getAttribute("data-purpose-id");
+        var purpose = lastPurposes.filter(function(x){ return x.id === pid; })[0];
+        if (purpose) { postReaction(purpose, btn.getAttribute("data-reaction")); }
+      });
+    });
+    updateVerifyProgress();
+  }
+  function updateVerifyProgress(){
+    var el = document.getElementById("verifyProgress");
+    if (!el) { return; }
+    var done = Object.keys(reactionState).length;
+    el.textContent = "反応済み " + done + "／" + lastPurposes.length + " 件";
+  }
+  function postReaction(purpose, reaction){
+    if (lastMode !== "self") { return; }
+    var row = document.querySelector('[data-purpose-row="' + purpose.id + '"]');
+    var msg = row ? row.querySelector("[data-reaction-msg]") : null;
+    var btns = row ? row.querySelectorAll(".reaction-btn") : [];
+    btns.forEach(function(b){ b.disabled = true; });
+    if (msg) { msg.textContent = "記録しています…"; }
+    fetch(apiBase() + "/reaction", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        job_id: lastJobId, domain: lastEngineDomain,
+        purpose_id: purpose.id, purpose_label: purpose.text,
+        reaction: reaction, mode: "self"
+      })
+    }).then(function(r){ return r.json().then(function(j){ return { status: r.status, body: j }; }); })
+    .then(function(res){
+      btns.forEach(function(b){ b.disabled = false; });
+      if (!res.body || !res.body.ok) {
+        if (msg) { msg.textContent = "記録できませんでした。時間をおいて、もう一度押してください。"; }
+        return;
+      }
+      reactionState[purpose.id] = reaction;
+      btns.forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-reaction") === reaction ? "true" : "false");
+      });
+      if (msg) { msg.textContent = "記録しました（" + REACTION_LABELS[reaction] + "）。押し直すと上書きされます。"; }
+      Analytics.track("pmg_reaction", { reaction: reaction, domain: lastEngineDomain, job_id: lastJobId || undefined, purpose_id: purpose.id, mode: "self" });
+      updateVerifyProgress();
+      if (reaction === "unknown") { cardPurposeId = purpose.id; }
+      renderDiscoveryCard();
+    }).catch(function(){
+      btns.forEach(function(b){ b.disabled = false; });
+      if (msg) { msg.textContent = "記録できませんでした。接続を確認して、もう一度押してください。"; }
+    });
+  }
+  function unknownPurposes(){
+    return lastPurposes.filter(function(pu){ return reactionState[pu.id] === "unknown"; });
+  }
+  function cardText(purpose){
+    return "自社の目的マップで、知らなかった目的が見つかりました。\n" +
+      "「" + purpose.text + "」\n" +
+      "― " + lastCompanyName + "\n\n" +
+      "会社のURLを入れると、お客様が買う前にAIへ相談している目的の地図が出ます（無料）。\n" +
+      GENERATOR_URL;
+  }
+  function renderDiscoveryCard(){
+    var box = document.getElementById("discoveryBox");
+    if (!box) { return; }
+    if (lastMode !== "self") { box.innerHTML = ""; return; }
+    var unknowns = unknownPurposes();
+    if (!unknowns.length) { box.innerHTML = ""; cardPurposeId = null; return; }
+    if (!unknowns.some(function(pu){ return pu.id === cardPurposeId; })) {
+      cardPurposeId = unknowns[unknowns.length - 1].id;
+    }
+    var purpose = unknowns.filter(function(pu){ return pu.id === cardPurposeId; })[0];
+    var pick = unknowns.length > 1
+      ? '<div class="d-pick">' + unknowns.map(function(pu){
+          return '<button type="button" data-card-pick="' + esc(pu.id) + '" aria-pressed="' +
+            (pu.id === cardPurposeId ? "true" : "false") + '">' + esc(pu.id) + '</button>';
+        }).join("") + '</div>'
+      : "";
+    box.innerHTML =
+      '<div class="discovery"><h4>発見カード</h4>' +
+      '<p class="d-lead">知らなかった目的を1つ選んで、そのまま共有できます。文面のコピーと、画像の保存ができます。</p>' +
+      pick +
+      '<div class="d-card"><div class="d-k">知らなかった目的</div>' +
+      '<div class="d-purpose">' + esc(purpose.text) + '</div>' +
+      '<div class="d-line"></div>' +
+      '<div class="d-company">' + esc(lastCompanyName) + '</div>' +
+      '<div class="d-url">' + esc(GENERATOR_URL) + '</div></div>' +
+      '<textarea class="d-copy" id="dCopyText" readonly rows="6"></textarea>' +
+      '<div class="d-actions">' +
+      '<button type="button" class="btn" id="dCopyBtn">文面をコピーする</button>' +
+      '<button type="button" class="btn" id="dPngBtn">画像を保存する</button>' +
+      '<span style="font-size:13px;color:var(--sub);" id="dMsg"></span></div></div>';
+    document.getElementById("dCopyText").value = cardText(purpose);
+    box.querySelectorAll("[data-card-pick]").forEach(function(b){
+      b.addEventListener("click", function(){
+        cardPurposeId = b.getAttribute("data-card-pick");
+        renderDiscoveryCard();
+      });
+    });
+    document.getElementById("dCopyBtn").addEventListener("click", function(){
+      var ta = document.getElementById("dCopyText");
+      function done(){
+        document.getElementById("dMsg").textContent = "コピーしました。";
+        Analytics.track("pmg_discovery_card_copy", { domain: lastEngineDomain, purpose_id: purpose.id, mode: "self" });
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+      } else { ta.select(); document.execCommand("copy"); done(); }
+    });
+    document.getElementById("dPngBtn").addEventListener("click", function(){
+      downloadCardPng(purpose);
+      Analytics.track("pmg_discovery_card_download", { domain: lastEngineDomain, purpose_id: purpose.id, mode: "self" });
+    });
+  }
+  function downloadCardPng(purpose){
+    var c = document.createElement("canvas");
+    c.width = 1080; c.height = 1080;
+    var x = c.getContext("2d");
+    x.fillStyle = "#000000"; x.fillRect(0, 0, 1080, 1080);
+    x.fillStyle = "#C0A062"; x.beginPath(); x.arc(96, 120, 9, 0, Math.PI * 2); x.fill();
+    x.font = "700 30px sans-serif"; x.fillStyle = "#C0A062";
+    x.fillText("知らなかった目的", 128, 132);
+    x.fillStyle = "#F4F1EA";
+    x.font = "600 58px 'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif";
+    var text = purpose.text, lines = [], line = "";
+    for (var i = 0; i < text.length; i++) {
+      if (x.measureText(line + text[i]).width > 888 && line) { lines.push(line); line = ""; }
+      line += text[i];
+    }
+    if (line) { lines.push(line); }
+    lines.slice(0, 7).forEach(function(ln, idx){ x.fillText(ln, 96, 300 + idx * 92); });
+    var y = 300 + Math.min(lines.length, 7) * 92 + 40;
+    x.fillStyle = "#C0A062"; x.fillRect(96, y, 120, 4);
+    x.fillStyle = "#F4F1EA"; x.font = "700 38px sans-serif";
+    x.fillText(lastCompanyName, 96, y + 84);
+    x.fillStyle = "#9A968C"; x.font = "30px sans-serif";
+    x.fillText(GENERATOR_URL, 96, 990);
+    var a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = "discovery-card-" + purpose.id + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
 
   /* ===== 見本（レイクラム自社版）の従来動作 ===== */
   var industryBox = document.getElementById("industryBox");
