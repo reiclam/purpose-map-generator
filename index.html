@@ -772,6 +772,7 @@ section{padding-top:26px;}
 </div>
 <p class="input-note">URLが読み取れない場合は、その旨をお知らせして終わります。推測で会社を特定することはしません。</p>
 <p class="data-policy">反応の記録は業種ごとの集計に使い、会社が分かる形では外へ出しません。連絡先をお聞きしないため、営業の電話をかけることもできません。</p>
+<p class="data-policy">レイクラムは、公開されているホームページをもとに目的マップを作成し、調査を行うことがあります。調査の結果は、会社が分かる形では外へ出しません。業種ごとの集計として公表したり、データとして提供したりすることがあります。</p>
 </form>
 <div id="queueStatus" role="status" style="display:none;margin-top:12px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;font-size:14px;line-height:1.7;"></div>
 <div class="mock-note"><b>実エンジン接続版：</b>入力したURLの公開情報を実際に読み、その会社専用の目的マップを自動生成します。目的は公開情報からの<b>推定</b>で、AIへの相談の実測観測は含みません。大きさは「未測定」、空白は「未観測」と正直に表示します。生成には数分かかることがあります。生成サーバーが動いていない環境では生成できません（その場合は見本だけが表示できます）。</div>
@@ -1638,6 +1639,7 @@ section{padding-top:26px;}
       '<p class="verify-lead">地図の目的は、公開情報からの推定です。実際の会社と合っているかを、目的ごとに押してください。' +
       '「知らなかった」を押した目的は、発見カードにして共有できます。</p>' +
       '<p class="data-policy">反応の記録は業種ごとの集計に使い、会社が分かる形では外へ出しません。連絡先をお聞きしないため、営業の電話をかけることもできません。</p>' +
+      '<p class="data-policy">レイクラムは、公開されているホームページをもとに目的マップを作成し、調査を行うことがあります。調査の結果は、会社が分かる形では外へ出しません。業種ごとの集計として公表したり、データとして提供したりすることがあります。</p>' +
       '<p class="verify-progress" id="verifyProgress"></p>';
     lastPurposes.forEach(function(pu){
       html += '<div class="purpose-row" data-purpose-row="' + esc(pu.id) + '">' +
